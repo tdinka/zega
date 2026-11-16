@@ -13,7 +13,7 @@ Open items from the first build (Oct 28, 2026). Move each to "Answered" once you
    - Q48 "Secretary of State" is explained as "(የውጭ ጉዳይ)". Check that it reads naturally.
 2. ~~**The name.**~~ Done, see Answered.
 3. **Officials list.** `content/officials.json` uses the April 13, 2026 USCIS update (via a library's copy, since uscis.gov was blocked for me). Please confirm on uscis.gov/citizenship/testupdates.
-4. **Refund promise.** The Terms page offers a 30-day refund on request. Keep it, change it or remove it?
+4. ~~**Refund promise.**~~ Done, see Answered.
 5. **Free tier.** Free users get Amharic for Q1–15 and one practice test. Is that the right teaser?
 6. **Amharic audio.** Want to record Amharic explanations later, like the studio in your Amharic app?
 
@@ -22,6 +22,8 @@ Open items from the first build (Oct 28, 2026). Move each to "Answered" once you
 - **Operator, state, email, name (Oct 28, 2026):** Zega is run by Tsega Dinka as an individual in Los Angeles, California (same as Plainfax). Terms are governed by California law. Support email is zega.support@gmail.com. The name stays Zega (ዜጋ). Tsega will buy the domain on Cloudflare.
 
 - **Amharic review (Oct 28, 2026):** all 191 lines approved. Tsega approved 30 herself, including Q16, Q66, Q68 and the officer wording (ኦፊሰር). The other 161 passed two independent AI reviews (24 fixed along the way) plus her spot check. Each item records `approvedBy`.
+
+- **Refund promise (Nov 15, 2026):** keep the 30-day full refund as it is, wording unchanged. A browser that's already unlocked stays unlocked after a refund (no accounts, no re-check); Tsega accepts that.
 
 ## Notes on sources
 
