@@ -1,7 +1,8 @@
+import { pageMeta } from "@/lib/seo";
 // Plain-language privacy notice. Reviewed Nov 7, 2026 (not by a lawyer). Keep it true: update it if analytics or accounts are ever added.
 import { APP_NAME, LEGAL_UPDATED, SUPPORT_EMAIL } from "@/lib/config";
 
-export const metadata = { title: `Privacy | ${APP_NAME}` };
+export const metadata = pageMeta("Privacy", `How ${APP_NAME} handles your information: no accounts, progress stays on your device.`, "/privacy");
 
 export default function Privacy() {
   return (

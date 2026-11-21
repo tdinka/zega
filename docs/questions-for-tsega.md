@@ -15,7 +15,12 @@ Open items from the first build (Oct 28, 2026). Move each to "Answered" once you
 3. **Officials list.** `content/officials.json` uses the April 13, 2026 USCIS update (via a library's copy, since uscis.gov was blocked for me). Please confirm on uscis.gov/citizenship/testupdates.
 4. ~~**Refund promise.**~~ Done, see Answered.
 5. **Free tier.** Free users get Amharic for Q1–15 and one practice test. Is that the right teaser?
+   - Partly decided Nov 21, 2026: the new public page for each question (learnzega.com/questions/1 to /128) shows the Amharic explanation for all 128, for Google. Inside the app (flashcards, All questions list, tests) Amharic past Q15 still needs the unlock. If sales drop, revisit.
 6. **Amharic audio.** Want to record Amharic explanations later, like the studio in your Amharic app?
+7. **Two new Amharic lines for Google (Nov 21, 2026).** Approve or fix them at `/review` → "Screen texts" (run `npm run dev` first). Until you approve them, the live site doesn't show them.
+   - `questions.intro`, under the title of the All questions page: "በ2025 የአሜሪካ የዜግነት ፈተና ላይ ያሉ ሁሉም የሲቪክስ ጥያቄዎችና ይፋዊ መልሶቻቸው፣ ከአማርኛ ማብራሪያ ጋር።"
+   - `seo.title`, added to the home page's title in Google results and browser tabs: "የአሜሪካ የዜግነት ፈተና ዝግጅት በአማርኛ" (U.S. citizenship test preparation in Amharic).
+   - The most useful thing to check: are these the words people would type into Google? For example, would they search "የዜግነት ፈተና" or "የሲቲዝንሺፕ ፈተና"? If people use another phrase, put that one in.
 
 ## Answered
 

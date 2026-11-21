@@ -16,6 +16,10 @@ export const LEGAL_UPDATED = "November 7, 2026";
 /** Free learners can see Amharic help for questions 1 to this number. */
 export const FREE_AMHARIC_UP_TO = 15;
 
+/** The public address. Google and link previews always point here, even when the
+ * site is opened at the Railway address (zega-production.up.railway.app). */
+export const SITE_URL = "https://learnzega.com";
+
 export function appUrl(): string {
   return (process.env.APP_URL || "http://localhost:3000").replace(/\/$/, "");
 }

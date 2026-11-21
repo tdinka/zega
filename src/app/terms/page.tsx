@@ -1,7 +1,8 @@
+import { pageMeta } from "@/lib/seo";
 // Plain-language terms. Reviewed Oct 28, 2026 (not by a lawyer).
 import { APP_NAME, GOVERNING_STATE, LEGAL_UPDATED, OPERATOR_LOCATION, OPERATOR_NAME, PRICE_LABEL, REFUND_DAYS, SUPPORT_EMAIL } from "@/lib/config";
 
-export const metadata = { title: `Terms | ${APP_NAME}` };
+export const metadata = pageMeta("Terms", `The terms for using ${APP_NAME}, including the ${REFUND_DAYS}-day refund.`, "/terms");
 
 export default function Terms() {
   return (

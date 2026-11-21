@@ -1,6 +1,7 @@
 "use client";
 
 import { useMemo, useState } from "react";
+import Link from "next/link";
 import { QuestionAmharic, T } from "@/components/Amharic";
 import AnswerList from "@/components/AnswerList";
 import { QUESTIONS, SECTIONS, SOURCE } from "@/lib/content";
@@ -21,6 +22,7 @@ export default function Questions() {
   return (
     <div className="mx-auto max-w-3xl px-4 py-8 sm:px-6">
       <T k="questions.title" as="h1" className="block font-display text-3xl font-semibold" amClass="text-lg" />
+      <T k="questions.intro" as="p" className="mt-3 block text-ink-soft" amClass="text-sm" />
       <p className="mt-2 text-sm text-ink-soft">
         From the official USCIS list ({SOURCE.form}). {SOURCE.appliesTo}.
       </p>
@@ -66,6 +68,9 @@ export default function Questions() {
                       <div className="mt-3">
                         <QuestionAmharic n={x.n} show="help" />
                       </div>
+                      <Link href={`/questions/${x.n}`} className="mt-3 inline-block text-sm font-medium text-navy underline">
+                        Open question {x.n} on its own page
+                      </Link>
                     </div>
                   </details>
                 </li>

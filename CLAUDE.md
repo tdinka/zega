@@ -6,7 +6,7 @@ U.S. citizenship (2025 civics test) prep for Amharic speakers. Study, practice t
 - Web first (mobile-friendly, installable). No native app yet.
 - 2025 test only (N-400 filed on or after Oct 20, 2025), plus the 65/20 version. The 2008 test and reading/writing tests are not built.
 - $19.99 one-time unlock via Stripe Checkout; unlock code shown after payment and printed on the Stripe receipt. No accounts. Progress lives in localStorage.
-- Free: all questions, flashcards, Amharic for Q1–15, one practice test.
+- Free: all questions, flashcards, Amharic for Q1–15 in the app, one practice test. The public per-question pages (/questions/1–128) show approved Amharic for all 128 (Tsega, Nov 21, 2026).
 - **The official question and answer text in `content/civics-2025.json` is never reworded.** It matches USCIS Form M-1778 (09/25). Only update it to match a newer USCIS version, then run `npm run check:content`.
 - Current officeholders live only in `content/officials.json` (with an `asOf` date). Senators, representative and governor are never stored by us; learners type their own.
 - Name "Zega" (ዜጋ), confirmed Oct 28, 2026, set in `src/lib/config.ts`.
@@ -58,5 +58,6 @@ Next, in order:
 3. Stripe go-live: done Nov 7, 2026. Still check Settings → Business → Public details shows support email zega.support@gmail.com and website https://learnzega.com.
 4. Get 5–10 real Amharic speakers preparing for the interview to try it; then a launch plan (Facebook/Telegram groups, churches, community organizations).
 5. Early January 2027: re-check content/officials.json (new Congress, so the Speaker may change).
+6. Google search (planned Nov 20, 2026): step 1 done in code (sitemap.ts, robots.ts, per-page titles via `pageMeta` in src/lib/seo.ts, share image). Tsega still has to add the site to Google Search Console (docs/google-search-console.md). Step 2 done in code Nov 21: /questions was already server-rendered; the fix was that approved Amharic now renders before the store loads (Amharic.tsx uses default settings until `ready`; the unlock prompt waits for `ready`), and titles add Amharic only via `approvedAmharic()` in src/lib/seo.ts. Drafts `questions.intro` and `seo.title` in content/ui.json await Tsega. Step 3 done in code Nov 21: src/app/questions/[n]/page.tsx (128 static pages, approved Amharic for all 128 by Tsega's decision; the app itself still locks Amharic past Q15). Next: Search Console (Tsega), then outreach for links; check Search Console Performance after ~4 weeks.
 
 Note: node_modules isn't installed on this Mac yet. Run `npm install` before `npm run dev`. Local dev needs a .env (copy .env.example). DATABASE_URL can be the Railway Postgres public URL, or leave Stripe empty for simulated unlocks.

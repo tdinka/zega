@@ -1,6 +1,10 @@
 "use client";
 // Shows Amharic only when it's allowed: approved by Tsega, or on her own
 // computer while she reviews drafts (then it carries a DRAFT label).
+//
+// Approved Amharic is also in the page as it first arrives (before the browser has read
+// the learner's settings), using the default settings: Amharic on, not unlocked. That way
+// Google sees it and can show Zega for searches in Amharic.
 
 import { createContext, useContext } from "react";
 import ui from "../../content/ui.json";
@@ -24,10 +28,10 @@ function Draft() {
 /** English text with its Amharic line underneath (when available). */
 export function T({ k, className, amClass, approvedOnly, as: Tag = "span" }: { k: string; className?: string; amClass?: string; approvedOnly?: boolean; as?: "span" | "p" | "h1" | "h2" | "h3" }) {
   const drafts = useContext(DraftsContext);
-  const [store, , ready] = useStore();
+  const [store] = useStore();
   const item = UI[k];
   if (!item) return <Tag className={className}>{k}</Tag>;
-  const showAm = ready && store.settings.amharic && item.am && (item.reviewed || (drafts && !approvedOnly));
+  const showAm = store.settings.amharic && item.am && (item.reviewed || (drafts && !approvedOnly));
   return (
     <Tag className={className}>
       {item.en}
@@ -51,9 +55,11 @@ export function QuestionAmharic({ n, show, ignoreLock }: { n: number; show: "que
   const drafts = useContext(DraftsContext);
   const [store, , ready] = useStore();
   const item = AMHARIC[String(n)];
-  if (!ready || !store.settings.amharic || !item) return null;
+  if (!store.settings.amharic || !item) return null;
   if (!item.reviewed && !drafts) return null;
   if (!ignoreLock && !isUnlocked(store) && n > FREE_AMHARIC_UP_TO) {
+    // Until the browser has checked for an unlock code, show nothing rather than the unlock prompt.
+    if (!ready) return null;
     return show === "question" ? null : (
       <p className="mt-2 text-sm text-ink-faint">
         <a href="/unlock" className="underline">Unlock</a> to see the Amharic explanation for every question.
