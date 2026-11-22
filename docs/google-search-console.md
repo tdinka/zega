@@ -1,5 +1,10 @@
 # Getting learnzega.com onto Google (step 1)
 
+**Done Nov 21, 2026:** learnzega.com is in Search Console under your personal Gmail, verified through Cloudflare.
+The sitemap is submitted, and Google was asked to re-read the home and All questions pages.
+Keep the `google-site-verification` TXT record in Cloudflare DNS; deleting it removes your access.
+The steps below are kept for reference.
+
 Google doesn't list learnzega.com yet. The site now has what Google needs (a sitemap, a title and
 description for each page, a share picture). What's left is telling Google the site exists, which
 needs your Google account, so only you can do it. About 15 minutes.
