@@ -2,6 +2,7 @@
 
 import Link from "next/link";
 import { T } from "./Amharic";
+import { Icon } from "./Icons";
 import { displayAnswers, OFFICIALS, type Question } from "@/lib/content";
 import { useStore } from "@/lib/store";
 import { speak } from "@/lib/speech";
@@ -29,19 +30,19 @@ export default function AnswerList({ q, compact }: { q: Question; compact?: bool
       )}
 
       {answers.length > 0 && (
-        <ul className={`${compact ? "" : "mt-2"} space-y-1.5`}>
+        <ul className={`${compact ? "space-y-1.5" : "mt-2 space-y-0.5"}`}>
           {answers.map((a) => (
-            <li key={a} className="flex items-start gap-2 text-[15px] leading-snug">
-              <span aria-hidden className="mt-2 h-1.5 w-1.5 flex-none rounded-full bg-navy" />
-              <span className="min-w-0 flex-1">{a}</span>
+            <li key={a} className="flex items-center gap-2.5 text-base leading-snug">
+              <span aria-hidden className="h-1.5 w-1.5 flex-none rounded-full bg-navy" />
+              <span className={`min-w-0 flex-1 ${compact ? "" : "py-1.5 font-medium"}`}>{a}</span>
               {!compact && (
                 <button
                   type="button"
                   onClick={() => speak(a, speechRate)}
-                  className="flex-none text-xs text-ink-faint hover:text-navy"
+                  className="-mr-1.5 flex h-10 w-10 flex-none items-center justify-center rounded-full text-ink-faint transition hover:bg-navy-50 hover:text-navy active:scale-95"
                   aria-label={`Hear "${a}"`}
                 >
-                  ▶
+                  <Icon.Speaker className="h-5 w-5" />
                 </button>
               )}
             </li>

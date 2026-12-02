@@ -20,6 +20,7 @@ Open items from the first build (Oct 28, 2026). Move each to "Answered" once you
 7. **Two new Amharic lines for Google (Nov 21, 2026).** Approve or fix them at `/review` → "Screen texts" (run `npm run dev` first). Until you approve them, the live site doesn't show them.
    - `questions.intro`, under the title of the All questions page: "በ2025 የአሜሪካ የዜግነት ፈተና ላይ ያሉ ሁሉም የሲቪክስ ጥያቄዎችና ይፋዊ መልሶቻቸው፣ ከአማርኛ ማብራሪያ ጋር።"
    - `seo.title`, added to the home page's title in Google results and browser tabs: "የአሜሪካ የዜግነት ፈተና ዝግጅት በአማርኛ" (U.S. citizenship test preparation in Amharic).
+   - `nav.home` (added Dec 2, 2026 with the redesign), under "Home" in the phone menu bar at the bottom: "መነሻ". Until you approve it, the live site shows "Home" in English only.
    - The most useful thing to check: are these the words people would type into Google? For example, would they search "የዜግነት ፈተና" or "የሲቲዝንሺፕ ፈተና"? If people use another phrase, put that one in.
 
 ## Answered

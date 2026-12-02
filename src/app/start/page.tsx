@@ -3,6 +3,7 @@
 import { useEffect, useState } from "react";
 import { useRouter } from "next/navigation";
 import { T } from "@/components/Amharic";
+import { Icon } from "@/components/Icons";
 import { PLACES, TEST_INFO, type TestKind } from "@/lib/content";
 import { useStore, type Settings } from "@/lib/store";
 
@@ -35,16 +36,18 @@ export default function Start() {
   }
 
   return (
-    <form onSubmit={save} className="mx-auto max-w-2xl px-4 py-10 sm:px-6">
-      <T k="start.title" as="h1" className="block font-display text-3xl font-semibold" amClass="text-xl" />
+    <form onSubmit={save} className="page">
+      <T k="start.title" as="h1" className="page-title" amClass="text-lg !font-bold" />
+      <p className="mt-2 text-sm text-ink-soft">Three short steps. You can change these any time from the gear at the top.</p>
 
-      <fieldset className="mt-8">
-        <legend className="label"><T k="start.test" /></legend>
-        <div className="grid gap-3 sm:grid-cols-2">
+      <fieldset className="card mt-6 p-5 sm:p-6">
+        <legend className="sr-only">Which test will you take?</legend>
+        <StepTitle n={1}><T k="start.test" /></StepTitle>
+        <div className="mt-4 grid gap-3 sm:grid-cols-2">
           {(["standard", "sixtyFiveTwenty"] as TestKind[]).map((kind) => (
             <label
               key={kind}
-              className={`card cursor-pointer p-4 transition ${s.test === kind ? "border-navy ring-2 ring-navy/15" : "hover:border-ink-faint"}`}
+              className={`relative cursor-pointer rounded-xl border-2 p-4 transition ${s.test === kind ? "border-navy bg-navy-50/60" : "border-line bg-white hover:border-ink-faint"}`}
             >
               <input
                 type="radio"
@@ -54,7 +57,13 @@ export default function Start() {
                 checked={s.test === kind}
                 onChange={() => setS({ ...s, test: kind })}
               />
-              <T k={kind === "standard" ? "start.standard" : "start.6520"} className="block font-semibold" amClass="text-sm" />
+              <span
+                aria-hidden
+                className={`absolute right-3 top-3 flex h-6 w-6 items-center justify-center rounded-full border-2 ${s.test === kind ? "border-navy bg-navy text-white" : "border-line bg-white text-transparent"}`}
+              >
+                <Icon.Check className="h-3.5 w-3.5" />
+              </span>
+              <T k={kind === "standard" ? "start.standard" : "start.6520"} className="block pr-8 font-semibold" amClass="text-sm" />
               <T k={kind === "standard" ? "start.standardNote" : "start.6520Note"} className="mt-1 block text-sm text-ink-soft" />
               <span className="mt-2 block text-xs text-ink-faint">
                 {TEST_INFO[kind].pool} questions to study · {TEST_INFO[kind].toPass} of {TEST_INFO[kind].asked} to pass
@@ -62,14 +71,15 @@ export default function Start() {
             </label>
           ))}
         </div>
-        <p className="mt-2 text-xs text-ink-faint">
+        <p className="mt-3 text-xs text-ink-faint">
           Filed your N-400 before October 20, 2025? You'll take the older 2008 test, which Zega doesn't cover yet.
         </p>
       </fieldset>
 
-      <div className="mt-8">
-        <label htmlFor="place" className="label"><T k="start.place" /></label>
-        <select id="place" className="field" value={s.place ?? ""} onChange={(e) => setS({ ...s, place: e.target.value || undefined })}>
+      <div className="card mt-4 p-5 sm:p-6">
+        <StepTitle n={2}><label htmlFor="place"><T k="start.place" /></label></StepTitle>
+        <p className="mt-1 pl-11 text-sm text-ink-soft">Some answers, like your state's capital, depend on it.</p>
+        <select id="place" className="field mt-4" value={s.place ?? ""} onChange={(e) => setS({ ...s, place: e.target.value || undefined })}>
           <option value="">Choose your state or territory</option>
           {PLACES.map((p) => (
             <option key={p.code} value={p.code}>{p.name}</option>
@@ -77,10 +87,12 @@ export default function Start() {
         </select>
       </div>
 
-      <fieldset className="mt-8">
-        <legend className="label"><T k="start.mine" /></legend>
-        <T k="start.mineNote" as="p" className="-mt-1 mb-4 block text-sm text-ink-soft" />
-        <div className="space-y-4">
+      <fieldset className="card mt-4 p-5 sm:p-6">
+        <legend className="sr-only">Your own answers</legend>
+        <StepTitle n={3}><T k="start.mine" /></StepTitle>
+        <T k="start.mineNote" as="p" className="mt-1 block pl-11 text-sm text-ink-soft" />
+        <p className="mt-1 pl-11 text-xs text-ink-faint">You can skip this now and fill it in later.</p>
+        <div className="mt-4 space-y-4">
           {LOOKUPS.filter(([field]) => needsLookup(field)).map(([field, k, href, linkText]) => (
             <div key={field}>
               <label htmlFor={`mine-${field}`} className="block text-sm font-medium"><T k={k} amClass="text-xs" /></label>
@@ -92,7 +104,7 @@ export default function Start() {
                 onChange={(e) => setS({ ...s, mine: { ...s.mine, [field]: e.target.value } })}
                 placeholder={field === "governor" ? "e.g. the governor's full name" : "Full name"}
               />
-              <a href={href} target="_blank" rel="noreferrer" className="mt-1 inline-block text-xs text-navy underline">{linkText}</a>
+              <a href={href} target="_blank" rel="noreferrer" className="mt-1.5 inline-block text-sm text-navy underline">{linkText}</a>
             </div>
           ))}
           {place && place.type !== "state" && (
@@ -105,18 +117,24 @@ export default function Start() {
         </div>
       </fieldset>
 
-      <label className="mt-8 flex cursor-pointer items-center gap-3">
+      <div className="card mt-4 p-5 sm:p-6">
+      <label className="flex cursor-pointer items-center justify-between gap-4">
+        <T k="start.amharic" className="font-semibold" amClass="text-sm" />
         <input
           id="amharic"
           type="checkbox"
-          className="h-5 w-5 accent-navy"
+          role="switch"
+          className="peer sr-only"
           checked={s.amharic}
           onChange={(e) => setS({ ...s, amharic: e.target.checked })}
         />
-        <T k="start.amharic" className="font-medium" amClass="text-sm" />
+        <span
+          aria-hidden
+          className="relative h-8 w-14 flex-none rounded-full bg-paper-200 transition after:absolute after:left-1 after:top-1 after:h-6 after:w-6 after:rounded-full after:bg-white after:shadow after:transition peer-checked:bg-navy peer-checked:after:translate-x-6 peer-focus-visible:ring-2 peer-focus-visible:ring-navy/40"
+        />
       </label>
 
-      <div className="mt-6">
+      <div className="mt-6 border-t border-line/70 pt-5">
         <label htmlFor="rate" className="label">Read-aloud speed</label>
         <input
           id="rate"
@@ -130,10 +148,21 @@ export default function Start() {
         />
         <div className="flex justify-between text-xs text-ink-faint"><span>Slower</span><span>Normal</span></div>
       </div>
+      </div>
 
-      <button type="submit" className="btn-primary mt-10 w-full sm:w-auto">
+      <button type="submit" className="btn-primary mt-6 w-full text-lg">
         <T k="start.save" amClass="hidden" />
+        <Icon.Arrow className="h-5 w-5" />
       </button>
     </form>
+  );
+}
+
+function StepTitle({ n, children }: { n: number; children: React.ReactNode }) {
+  return (
+    <div className="flex items-start gap-3">
+      <span className="flex h-8 w-8 flex-none items-center justify-center rounded-full bg-navy font-display text-sm font-semibold text-white">{n}</span>
+      <span className="pt-1 font-display text-lg font-semibold leading-snug">{children}</span>
+    </div>
   );
 }

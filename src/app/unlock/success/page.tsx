@@ -2,6 +2,7 @@
 
 import { useEffect, useState } from "react";
 import Link from "next/link";
+import { Icon } from "@/components/Icons";
 import { useStore } from "@/lib/store";
 
 // Reads the query string directly (see CLAUDE.md: useSearchParams + Suspense trap).
@@ -44,16 +45,18 @@ export default function UnlockSuccess() {
   }
 
   return (
-    <div className="mx-auto max-w-xl px-4 py-12 sm:px-6">
+    <div className="page">
       {code ? (
-        <div className="card p-6 text-center">
-          <p className="text-4xl" aria-hidden>★</p>
-          <h1 className="mt-2 font-display text-3xl font-semibold">You're unlocked</h1>
+        <div className="card rise p-7 text-center">
+          <span className="mx-auto flex h-16 w-16 items-center justify-center rounded-full bg-good-50 text-good">
+            <Icon.Check className="h-8 w-8" />
+          </span>
+          <h1 className="page-title mt-4">You're unlocked</h1>
           {simulated && <p className="mt-2 rounded bg-marigold-50 px-2 py-1 text-xs">Test mode: no real payment was taken.</p>}
           <p className="mt-4 text-ink-soft">Save your unlock code. Use it to unlock Zega on another phone or computer.</p>
-          <p className="mt-3 select-all rounded-lg bg-paper px-4 py-3 font-mono text-2xl font-semibold tracking-wider">{code}</p>
+          <p className="well mt-3 select-all px-4 py-3 font-mono text-2xl font-semibold tracking-wider">{code}</p>
           <button type="button" className="btn-quiet mt-3" onClick={copy}>Copy code</button>
-          <Link href="/study" className="btn-primary mt-6 w-full">Start studying</Link>
+          <Link href="/" className="btn-primary mt-6 w-full text-lg">Start studying</Link>
         </div>
       ) : (
         <p className="text-center text-ink-soft" role="status">{message}</p>

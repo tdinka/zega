@@ -3,9 +3,20 @@
 import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { DraftsContext, T } from "./Amharic";
+import { Icon } from "./Icons";
 import { APP_NAME, APP_NAME_AM, SUPPORT_EMAIL } from "@/lib/config";
 import { isUnlocked, useStore } from "@/lib/store";
 
+// Phone tab bar: five places, each with a picture. "Test" covers the practice test and the mock interview.
+const TABS = [
+  { href: "/", k: "nav.home", icon: Icon.Home, also: [] as string[] },
+  { href: "/study", k: "nav.study", icon: Icon.Cards, also: [] },
+  { href: "/practice", k: "nav.practice", icon: Icon.Test, also: ["/interview"] },
+  { href: "/questions", k: "nav.questions", icon: Icon.List, also: [] },
+  { href: "/progress", k: "nav.progress", icon: Icon.Chart, also: [] },
+];
+
+// Wide screens: a row of links in the header.
 const NAV = [
   ["/study", "nav.study"],
   ["/practice", "nav.practice"],
@@ -16,10 +27,10 @@ const NAV = [
 
 function Wordmark() {
   return (
-    <Link href="/" className="flex items-baseline gap-2 font-display text-xl font-semibold tracking-tight text-navy">
-      <svg aria-hidden viewBox="0 0 24 24" className="h-5 w-5 self-center fill-marigold">
-        <path d="M12 2l3 6.2 6.8 1-4.9 4.8 1.2 6.8L12 17.6l-6.1 3.2 1.2-6.8L2.2 9.2l6.8-1z" />
-      </svg>
+    <Link href="/" className="flex items-center gap-2 font-display text-xl font-semibold tracking-tight text-navy">
+      <span className="flex h-8 w-8 items-center justify-center rounded-[10px] bg-navy">
+        <Icon.Star className="h-[18px] w-[18px] text-marigold" />
+      </span>
       {APP_NAME}
       <span lang="am" className="font-ethi text-base font-normal text-ink-soft">
         {APP_NAME_AM}
@@ -32,7 +43,8 @@ export default function Shell({ drafts, children }: { drafts: boolean; children:
   const path = usePathname();
   const [store, , ready] = useStore();
   const unlocked = ready && isUnlocked(store);
-  const isActive = (href: string) => path === href || path.startsWith(`${href}/`);
+  const isActive = (href: string, also: string[] = []) =>
+    [href, ...also].some((h) => (h === "/" ? path === "/" : path === h || path.startsWith(`${h}/`)));
 
   return (
     <DraftsContext.Provider value={drafts}>
@@ -42,33 +54,42 @@ export default function Shell({ drafts, children }: { drafts: boolean; children:
           <Link href="/review" className="font-semibold underline">Review Amharic</Link>
         </div>
       )}
-      <header className="sticky top-[env(safe-area-inset-top,0px)] z-20 border-b border-line bg-paper-50/90 backdrop-blur">
-        <div className="mx-auto flex max-w-5xl items-center justify-between gap-4 px-4 py-3 sm:px-6">
+      <header className="sticky top-[env(safe-area-inset-top,0px)] z-20 border-b border-line/70 bg-white/90 backdrop-blur">
+        <div className="mx-auto flex max-w-5xl items-center justify-between gap-3 px-4 py-2.5 sm:px-6">
           <Wordmark />
-          <nav className="hidden items-center gap-5 text-sm md:flex">
+          <nav className="hidden items-center gap-0.5 text-sm md:flex lg:gap-1">
             {NAV.map(([href, k]) => (
-              <Link key={href} href={href} className={isActive(href) ? "font-semibold text-navy" : "text-ink-soft hover:text-ink"}>
+              <Link
+                key={href}
+                href={href}
+                className={`whitespace-nowrap rounded-lg px-2 py-2 transition lg:px-3 ${isActive(href) ? "bg-marigold-50 font-semibold text-navy" : "text-ink-soft hover:bg-paper hover:text-ink"}`}
+              >
                 <T k={k} amClass="hidden" />
               </Link>
             ))}
-            <Link href="/start" aria-label="Settings" className={isActive("/start") ? "text-navy" : "text-ink-soft hover:text-ink"}>
-              <svg viewBox="0 0 24 24" className="h-5 w-5" fill="none" stroke="currentColor" strokeWidth="1.8" aria-hidden>
-                <circle cx="12" cy="12" r="3" />
-                <path d="M19.4 15a1.7 1.7 0 0 0 .3 1.8l.1.1a2 2 0 1 1-2.8 2.8l-.1-.1a1.7 1.7 0 0 0-1.8-.3 1.7 1.7 0 0 0-1 1.5V21a2 2 0 1 1-4 0v-.1a1.7 1.7 0 0 0-1.1-1.5 1.7 1.7 0 0 0-1.8.3l-.1.1a2 2 0 1 1-2.8-2.8l.1-.1a1.7 1.7 0 0 0 .3-1.8 1.7 1.7 0 0 0-1.5-1H3a2 2 0 1 1 0-4h.1a1.7 1.7 0 0 0 1.5-1.1 1.7 1.7 0 0 0-.3-1.8l-.1-.1a2 2 0 1 1 2.8-2.8l.1.1a1.7 1.7 0 0 0 1.8.3H9a1.7 1.7 0 0 0 1-1.5V3a2 2 0 1 1 4 0v.1a1.7 1.7 0 0 0 1 1.5 1.7 1.7 0 0 0 1.8-.3l.1-.1a2 2 0 1 1 2.8 2.8l-.1.1a1.7 1.7 0 0 0-.3 1.8V9a1.7 1.7 0 0 0 1.5 1H21a2 2 0 1 1 0 4h-.1a1.7 1.7 0 0 0-1.5 1z" />
-              </svg>
-            </Link>
           </nav>
-          {!unlocked && (
-            <Link href="/unlock" className="hidden rounded-full bg-marigold-50 px-3 py-1 text-xs font-semibold text-marigold-dark hover:bg-marigold/20 sm:inline-block md:hidden lg:inline-block">
-              Unlock all
+          <div className="flex items-center gap-2">
+            {!unlocked && (
+              <Link href="/unlock" className="chip whitespace-nowrap bg-marigold-50 py-1.5 text-marigold-dark hover:bg-marigold/20">
+                <Icon.Lock className="h-3.5 w-3.5" />
+                Unlock all
+              </Link>
+            )}
+            <Link
+              href="/start"
+              aria-label="Settings"
+              className={`flex h-10 w-10 items-center justify-center rounded-full transition hover:bg-paper ${isActive("/start") ? "text-navy" : "text-ink-soft"}`}
+            >
+              <Icon.Gear className="h-[22px] w-[22px]" />
             </Link>
-          )}
+          </div>
         </div>
       </header>
 
-      <main className="pb-24 md:pb-0">{children}</main>
+      <main>{children}</main>
 
-      <footer className="mt-16 border-t border-line">
+      {/* The bottom padding keeps the footer clear of the phone tab bar. */}
+      <footer className="mt-16 border-t border-line/70 pb-[calc(env(safe-area-inset-bottom,0px)+5rem)] md:pb-0">
         <div className="mx-auto flex max-w-5xl flex-col gap-2 px-4 py-8 text-sm text-ink-soft sm:px-6">
           <T k="common.disclaimer" as="p" />
           <p>
@@ -80,17 +101,27 @@ export default function Shell({ drafts, children }: { drafts: boolean; children:
       </footer>
 
       {/* Phone tab bar */}
-      <nav className="fixed inset-x-0 bottom-0 z-20 border-t border-line bg-white/95 pb-[env(safe-area-inset-bottom,0px)] backdrop-blur md:hidden">
-        <div className="grid grid-cols-5">
-          {NAV.map(([href, k]) => (
-            <Link
-              key={href}
-              href={href}
-              className={`flex flex-col items-center px-1 py-2.5 text-center text-[11px] leading-tight ${isActive(href) ? "font-semibold text-navy" : "text-ink-soft"}`}
-            >
-              <T k={k} amClass="text-[10px]" approvedOnly />
-            </Link>
-          ))}
+      <nav
+        aria-label="Main"
+        className="fixed inset-x-0 bottom-0 z-20 border-t border-line/70 bg-white/95 pb-[env(safe-area-inset-bottom,0px)] shadow-[0_-6px_20px_-12px_rgba(19,33,58,0.25)] backdrop-blur md:hidden"
+      >
+        <div className="mx-auto grid max-w-md grid-cols-5">
+          {TABS.map(({ href, k, icon: TabIcon, also }) => {
+            const on = isActive(href, also);
+            return (
+              <Link
+                key={href}
+                href={href}
+                aria-current={on ? "page" : undefined}
+                className={`flex flex-col items-center gap-0.5 px-0.5 pb-1.5 pt-2 text-center text-[11px] leading-tight transition ${on ? "font-semibold text-navy" : "text-ink-soft"}`}
+              >
+                <span className={`flex h-7 w-12 items-center justify-center rounded-full transition ${on ? "bg-marigold-50" : ""}`}>
+                  <TabIcon className="h-[22px] w-[22px]" />
+                </span>
+                <T k={k} amClass="text-[10px] !mt-0 !leading-tight" approvedOnly />
+              </Link>
+            );
+          })}
         </div>
       </nav>
     </DraftsContext.Provider>

@@ -3,30 +3,61 @@
 @tailwind utilities;
 
 :root { color-scheme: light; }
-html { -webkit-text-size-adjust: 100%; }
+html { -webkit-text-size-adjust: 100%; -webkit-tap-highlight-color: transparent; }
 body { @apply bg-paper font-sans text-ink antialiased; }
 h1, h2, h3 { text-wrap: balance; }
 [lang="am"] { line-height: 1.7; }
 
+/* A returning learner sees their "today" screen on the home page, not the welcome page.
+   The small script in layout.tsx sets data-onboarded before the page is painted. */
+html[data-onboarded="1"] .landing-only { display: none; }
+
 @layer components {
+  /* Buttons are at least 48px tall: easy to tap on a phone. */
   .btn-primary {
-    @apply inline-flex items-center justify-center gap-2 rounded-lg bg-navy px-5 py-3 text-base font-semibold text-white transition
-      hover:bg-navy-dark focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-navy disabled:cursor-not-allowed disabled:opacity-50;
+    @apply inline-flex min-h-[3rem] items-center justify-center gap-2 rounded-xl bg-navy px-5 py-3 text-base font-semibold text-white shadow-sm transition
+      hover:bg-navy-dark active:scale-[0.98] focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-navy
+      disabled:cursor-not-allowed disabled:opacity-50 disabled:active:scale-100;
+  }
+  /* The one most important action on a dark (navy) background. */
+  .btn-accent {
+    @apply inline-flex min-h-[3rem] items-center justify-center gap-2 rounded-xl bg-marigold px-5 py-3 text-base font-semibold text-ink shadow-sm transition
+      hover:brightness-105 active:scale-[0.98] focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-white;
   }
   .btn-quiet {
-    @apply inline-flex items-center justify-center gap-2 rounded-lg border border-line bg-white px-4 py-2.5 text-sm font-medium text-ink transition
-      hover:border-ink-faint focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-navy disabled:opacity-50;
+    @apply inline-flex min-h-[2.75rem] items-center justify-center gap-2 rounded-xl border border-line bg-white px-4 py-2.5 text-sm font-semibold text-ink transition
+      hover:border-ink-faint active:scale-[0.98] focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-navy disabled:opacity-50;
   }
   .field {
-    @apply w-full rounded-lg border border-line bg-white px-3 py-2.5 text-base text-ink placeholder:text-ink-faint
+    @apply min-h-[3rem] w-full rounded-xl border border-line bg-white px-3.5 py-2.5 text-base text-ink placeholder:text-ink-faint
       focus:border-navy focus:outline-none focus:ring-2 focus:ring-navy/15;
   }
   .label { @apply mb-1.5 block text-sm font-semibold text-ink; }
   .eyebrow { @apply text-xs font-semibold uppercase tracking-[0.12em] text-ink-soft; }
-  .card { @apply rounded-xl border border-line bg-white; }
+  .card { @apply rounded-2xl border border-line/70 bg-white shadow-card; }
+  /* The inset panel inside a card (official answers, a number). */
+  .well { @apply rounded-xl bg-paper; }
+  .page { @apply mx-auto max-w-2xl px-4 py-6 sm:px-6 sm:py-10; }
+  .page-title { @apply block font-display text-[1.75rem] font-semibold leading-tight tracking-tight sm:text-4xl; }
+  /* Round icon button (listen, settings). */
+  .icon-btn {
+    @apply inline-flex h-11 w-11 flex-none items-center justify-center rounded-full border border-line bg-white text-navy transition
+      hover:border-navy active:scale-95 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-navy;
+  }
+  /* Small rounded label: "★ 65/20", "Free", "Locked". */
+  .chip { @apply inline-flex items-center gap-1 rounded-full px-2.5 py-1 text-xs font-semibold; }
+  .bar { @apply h-2.5 overflow-hidden rounded-full bg-paper-200; }
   /* The official question number, set like the USCIS list: "38." with a star for 65/20 */
   .qnum { @apply font-display text-sm font-semibold tabular-nums text-navy; }
 }
+
+/* Headings (Plus Jakarta Sans) are set heavy and tight; Amharic inside them keeps its own weight. */
+.font-display.font-semibold, .page-title { font-weight: 800; letter-spacing: -0.02em; }
+/* A civics question: one step lighter than a page title, calmer when reading many in a row. */
+.font-display.q-text { font-weight: 650; letter-spacing: -0.01em; }
+
+@keyframes rise { from { opacity: 0; transform: translateY(6px); } to { opacity: 1; transform: none; } }
+.rise { animation: rise 0.22s ease-out both; }
 
 @media (prefers-reduced-motion: reduce) {
   *, *::before, *::after { animation-duration: 0.01ms !important; transition-duration: 0.01ms !important; }

@@ -1,8 +1,10 @@
 import Link from "next/link";
 export default function NotFound() {
   return (
-    <div className="mx-auto max-w-xl px-4 py-20 text-center">
-      <h1 className="font-display text-2xl font-semibold">Page not found</h1>
+    <div className="page py-20 text-center">
+      <p className="font-display text-6xl font-semibold text-navy/20">404</p>
+      <h1 className="page-title mt-2">Page not found</h1>
+      <p className="mt-2 text-ink-soft">That page doesn't exist. Let's get you back to studying.</p>
       <Link href="/" className="btn-primary mt-6">Go home</Link>
     </div>
   );

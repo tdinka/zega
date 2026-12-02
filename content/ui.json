@@ -390,6 +390,11 @@
    "en": "U.S. citizenship test prep in Amharic (shown in Google search results and browser tabs)",
    "am": "የአሜሪካ የዜግነት ፈተና ዝግጅት በአማርኛ",
    "reviewed": false
+  },
+  "nav.home": {
+   "en": "Home",
+   "am": "መነሻ",
+   "reviewed": false
   }
  }
 }

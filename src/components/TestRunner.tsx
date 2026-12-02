@@ -4,10 +4,12 @@ import { useEffect, useRef, useState } from "react";
 import Link from "next/link";
 import { QuestionAmharic, T } from "./Amharic";
 import AnswerList from "./AnswerList";
+import { Icon } from "./Icons";
+import Ring from "./Ring";
 import { TEST_INFO, type Question } from "@/lib/content";
 import { buildTest, canChoose, choicesFor, grade, verdict, type Asked } from "@/lib/quiz";
 import { canListen, canSpeak, listenOnce, speak, stopSpeaking } from "@/lib/speech";
-import { FREE_TESTS, isUnlocked, useStore } from "@/lib/store";
+import { FREE_TESTS, isUnlocked, logAnswer, useStore } from "@/lib/store";
 
 type Mode = "practice" | "interview";
 type Phase = "intro" | "asking" | "feedback" | "done";
@@ -43,12 +45,14 @@ function Mic({ onHeard, disabled }: { onHeard: (text: string) => void; disabled?
         type="button"
         disabled={disabled}
         onClick={() => (listening ? stopRef.current() : start())}
-        className={`flex w-full items-center justify-center gap-3 rounded-xl border-2 px-4 py-4 font-semibold transition ${
-          listening ? "border-wrong bg-wrong-50 text-wrong" : "border-navy bg-navy-50 text-navy hover:bg-navy/10"
+        className={`flex min-h-[4.5rem] w-full items-center justify-center gap-3 rounded-2xl border-2 px-4 py-3 text-left text-lg font-semibold transition active:scale-[0.99] ${
+          listening ? "border-wrong bg-wrong-50 text-wrong" : "border-navy bg-navy text-white hover:bg-navy-dark"
         }`}
       >
-        <span aria-hidden className={`h-3 w-3 rounded-full ${listening ? "animate-pulse bg-wrong" : "bg-navy"}`} />
-        {listening ? "Listening… tap when you're done" : <T k="interview.mic" amClass="text-xs font-normal" />}
+        <span className={`flex h-11 w-11 flex-none items-center justify-center rounded-full ${listening ? "animate-pulse bg-wrong text-white" : "bg-white/15"}`}>
+          <Icon.Mic className="h-6 w-6" />
+        </span>
+        <span>{listening ? "Listening… tap when you're done" : <T k="interview.mic" amClass="text-xs font-normal !text-white/80" />}</span>
       </button>
       {partial && listening && <p className="mt-2 text-sm italic text-ink-soft">“{partial}”</p>}
       {error && <p role="alert" className="mt-2 text-sm text-wrong">{error}</p>}
@@ -108,10 +112,12 @@ export default function TestRunner({ mode }: { mode: Mode }) {
     setPicked([]);
     setLast({ correct: result.correct, said: shown });
     // Learning from the test: a miss sends the flashcard back to the start.
-    update((s) => ({
-      ...s,
-      boxes: { ...s.boxes, [q.n]: result.correct ? Math.min(5, (s.boxes[q.n] ?? 1) + 1) : 1 },
-    }));
+    update((s) =>
+      logAnswer({
+        ...s,
+        boxes: { ...s.boxes, [q.n]: result.correct ? Math.min(5, (s.boxes[q.n] ?? 1) + 1) : 1 },
+      }),
+    );
     const v = verdict(test, next);
     if (v !== "continue") {
       setStopReason(v);
@@ -140,38 +146,65 @@ export default function TestRunner({ mode }: { mode: Mode }) {
   const right = asked.filter((a) => a.correct).length;
   const wrong = asked.length - right;
 
-  if (!ready) return <div className="mx-auto max-w-2xl px-4 py-10 text-ink-soft">Loading…</div>;
+  if (!ready) return <div className="page text-ink-soft">Loading…</div>;
 
   // ---------- Intro ----------
   if (phase === "intro") {
     return (
-      <div className="mx-auto max-w-2xl px-4 py-10 sm:px-6">
-        <T k={mode === "practice" ? "test.title" : "interview.title"} as="h1" className="block font-display text-3xl font-semibold" amClass="text-lg" />
-        <div className="card mt-6 p-6">
+      <div className="page">
+        {/* Practice test and mock interview are two kinds of the same thing: switch here. */}
+        <div className="grid grid-cols-2 rounded-xl bg-paper-200 p-1 text-sm">
+          {(
+            [
+              ["practice", "/practice", "test.title", Icon.Test],
+              ["interview", "/interview", "interview.title", Icon.Mic],
+            ] as const
+          ).map(([m, href, k, TabIcon]) => (
+            <Link
+              key={m}
+              href={href}
+              aria-current={mode === m ? "page" : undefined}
+              className={`flex min-h-[2.75rem] items-center justify-center gap-2 rounded-lg px-2 text-center font-semibold transition ${mode === m ? "bg-white text-navy shadow-sm" : "text-ink-soft hover:text-ink"}`}
+            >
+              <TabIcon className="h-5 w-5 flex-none" />
+              <T k={k} amClass="hidden" />
+            </Link>
+          ))}
+        </div>
+
+        <T k={mode === "practice" ? "test.title" : "interview.title"} as="h1" className="page-title mt-6" amClass="text-base !font-bold" />
+        <p className="mt-2 text-ink-soft">
+          {mode === "practice"
+            ? "Check what you know. You see right away if each answer is right."
+            : "Like the real thing: listen to the question and answer out loud."}
+        </p>
+
+        <div className="card mt-5 p-5 sm:p-6">
           {/* Locked: say so first, so the way forward isn't hidden below the fold on phones. */}
           {locked && (
-            <div className="mb-5 rounded-lg border border-marigold/40 bg-marigold-50 p-4">
-              <p className="font-semibold">
+            <div className="mb-5 rounded-xl border border-marigold/40 bg-marigold-50 p-4">
+              <p className="flex items-center gap-2 font-semibold">
+                <Icon.Lock className="h-5 w-5 flex-none text-marigold-dark" />
                 {mode === "interview" ? "The mock interview is part of the unlocked version." : "You've used your free practice test."}
               </p>
               <p className="mt-1 text-sm text-ink-soft">Unlock once for unlimited tests, the spoken interview and Amharic help for every question.</p>
-              <Link href="/unlock" className="btn-primary mt-3">See unlock options</Link>
-              <p className="mt-2 text-sm">
+              <Link href="/unlock" className="btn-primary mt-3 w-full sm:w-auto">See unlock options</Link>
+              <p className="mt-3 text-sm">
                 <Link href="/unlock#code" className="underline">Already paid? Enter your unlock code</Link>
               </p>
             </div>
           )}
-          {mode === "interview" && <T k="interview.intro" as="p" className="block text-ink" amClass="text-sm" />}
-          <dl className="mt-4 grid grid-cols-3 gap-3 text-center">
+          {mode === "interview" && <T k="interview.intro" as="p" className="mb-4 block text-ink" amClass="text-sm" />}
+          <dl className="grid grid-cols-3 gap-2.5 text-center">
             {[
-              [info.asked, "questions at most"],
-              [info.toPass, "right answers to pass"],
-              [info.toFail, "wrong answers end it"],
-            ].map(([num, label]) => (
-              <div key={String(label)} className="rounded-lg bg-paper p-3">
+              [info.asked, "questions at most", "text-navy"],
+              [info.toPass, "right answers to pass", "text-good"],
+              [info.toFail, "wrong answers end it", "text-wrong"],
+            ].map(([num, label, color]) => (
+              <div key={String(label)} className="well px-2 py-3.5">
                 <dt className="sr-only">{label}</dt>
-                <dd className="font-display text-3xl font-semibold tabular-nums text-navy">{num}</dd>
-                <dd className="mt-1 text-xs text-ink-soft">{label}</dd>
+                <dd className={`font-display text-4xl font-semibold tabular-nums ${color}`}>{num}</dd>
+                <dd className="mt-1 text-xs leading-tight text-ink-soft">{label}</dd>
               </div>
             ))}
           </dl>
@@ -181,7 +214,7 @@ export default function TestRunner({ mode }: { mode: Mode }) {
             <Link href="/start" className="underline">Change test</Link>
           </p>
           {mode === "interview" && (!canSpeak() || !canListen()) && (
-            <p className="mt-3 rounded-lg bg-marigold-50 p-3 text-sm">
+            <p className="mt-3 rounded-xl bg-marigold-50 p-3 text-sm">
               {canListen() ? "" : "This browser can't listen to spoken answers, so you'll type them. "}
               {canSpeak() ? "" : "This browser can't read questions aloud, so they'll appear on screen. "}
               Chrome, Edge and Safari support both.
@@ -189,13 +222,14 @@ export default function TestRunner({ mode }: { mode: Mode }) {
           )}
 
           {locked ? (
-            <Link href="/unlock" className="btn-primary mt-6 w-full">See unlock options</Link>
+            <Link href="/unlock" className="btn-primary mt-6 w-full text-lg">See unlock options</Link>
           ) : (
-            <button type="button" className="btn-primary mt-6 w-full" onClick={begin}>
+            <button type="button" className="btn-primary mt-6 w-full text-lg" onClick={begin}>
               <T k={mode === "practice" ? "test.start" : "interview.start"} amClass="hidden" />
+              <Icon.Arrow className="h-5 w-5" />
             </button>
           )}
-          {!unlocked && mode === "practice" && !locked && <p className="mt-2 text-center text-xs text-ink-faint">Free version: 1 practice test.</p>}
+          {!unlocked && mode === "practice" && !locked && <p className="mt-3 text-center text-xs text-ink-faint">Free version: 1 practice test.</p>}
         </div>
       </div>
     );
@@ -205,29 +239,38 @@ export default function TestRunner({ mode }: { mode: Mode }) {
   if (phase === "done") {
     const passed = stopReason === "passed";
     return (
-      <div className="mx-auto max-w-2xl px-4 py-10 sm:px-6">
-        <div className={`card overflow-hidden`}>
-          <div className={`p-6 ${passed ? "bg-good-50" : "bg-wrong-50"}`}>
-            <T k={passed ? "test.passed" : "test.failed"} as="h1" className={`block font-display text-3xl font-semibold ${passed ? "text-good" : "text-wrong"}`} amClass="text-lg" />
-            <p className="mt-2 text-ink">
-              {right} right, {wrong} wrong, out of {asked.length} question{asked.length === 1 ? "" : "s"} asked.
-              {passed ? ` The officer would stop here: you needed ${info.toPass}.` : ` ${info.toPass} right answers are needed to pass.`}
-            </p>
+      <div className="page rise">
+        <div className="card overflow-hidden">
+          <div className={`flex flex-col items-center gap-4 p-6 text-center sm:flex-row sm:gap-5 sm:p-7 sm:text-left ${passed ? "bg-good-50" : "bg-wrong-50"}`}>
+            <Ring value={asked.length ? right / asked.length : 0} size={96} stroke={9} track="rgba(19,33,58,0.1)" color={passed ? "#1E7B4F" : "#B3261E"}>
+              <span className="font-display text-2xl font-semibold tabular-nums leading-none">
+                {right}
+                <span className="text-base text-ink-soft">/{asked.length}</span>
+              </span>
+              <span className="mt-0.5 text-[11px] text-ink-soft">right</span>
+            </Ring>
+            <div className="min-w-0 flex-1">
+              <T k={passed ? "test.passed" : "test.failed"} as="h1" className={`block font-display text-2xl font-semibold leading-tight sm:text-3xl ${passed ? "text-good" : "text-wrong"}`} amClass="text-base !font-bold" />
+              <p className="mt-2 text-sm text-ink">
+                {right} right, {wrong} wrong, out of {asked.length} question{asked.length === 1 ? "" : "s"} asked.
+                {passed ? ` The officer would stop here: you needed ${info.toPass}.` : ` ${info.toPass} right answers are needed to pass.`}
+              </p>
+            </div>
           </div>
-          <ol className="divide-y divide-line">
+          <ol className="divide-y divide-line/70">
             {asked.map((a) => {
               const qq = questions.find((x) => x.n === a.n)!;
               return (
                 <li key={a.n} className="p-5">
                   <div className="flex items-start gap-3">
-                    <span className={`mt-0.5 flex h-6 w-6 flex-none items-center justify-center rounded-full text-sm font-bold text-white ${a.correct ? "bg-good" : "bg-wrong"}`} aria-label={a.correct ? "Right" : "Wrong"}>
-                      {a.correct ? "✓" : "✕"}
+                    <span className={`mt-0.5 flex h-7 w-7 flex-none items-center justify-center rounded-full text-white ${a.correct ? "bg-good" : "bg-wrong"}`} aria-label={a.correct ? "Right" : "Wrong"}>
+                      {a.correct ? <Icon.Check className="h-4 w-4" /> : <Icon.X className="h-4 w-4" />}
                     </span>
                     <div className="min-w-0 flex-1">
                       <p className="font-medium leading-snug"><span className="qnum mr-1">{qq.n}.</span>{qq.q}</p>
                       <p className="mt-1 text-sm text-ink-soft">You said: “{a.said}”</p>
                       {!a.correct && (
-                        <div className="mt-3 rounded-lg bg-paper p-3">
+                        <div className="well mt-3 p-3.5">
                           <AnswerList q={qq} />
                           <div className="mt-2"><QuestionAmharic n={qq.n} show="help" /></div>
                         </div>
@@ -239,10 +282,10 @@ export default function TestRunner({ mode }: { mode: Mode }) {
             })}
           </ol>
         </div>
-        <div className="mt-6 flex flex-wrap gap-3">
-          <button type="button" className="btn-primary" onClick={() => setPhase("intro")}><T k="test.again" amClass="hidden" /></button>
-          <Link href="/study" className="btn-quiet">Back to flashcards</Link>
-          <Link href="/progress" className="btn-quiet">See my progress</Link>
+        <div className="mt-6 flex flex-col gap-3 sm:flex-row">
+          <button type="button" className="btn-primary text-lg sm:text-base" onClick={() => setPhase("intro")}><T k="test.again" amClass="hidden" /></button>
+          <Link href="/study" className="btn-quiet text-base sm:text-sm">Back to flashcards</Link>
+          <Link href="/progress" className="btn-quiet text-base sm:text-sm">See my progress</Link>
         </div>
       </div>
     );
@@ -254,16 +297,17 @@ export default function TestRunner({ mode }: { mode: Mode }) {
   const need = current.count ?? 1;
 
   return (
-    <div className="mx-auto max-w-2xl px-4 py-8 sm:px-6">
-      <div className="flex items-center justify-between text-sm">
-        <span className="font-semibold">Question {Math.min(asked.length + (phase === "feedback" ? 0 : 1), info.asked)} of up to {info.asked}</span>
-        <span className="tabular-nums">
-          <span className="text-good">{right} right</span> · <span className="text-wrong">{wrong} wrong</span>
+    <div className="page">
+      <div className="flex items-center justify-between gap-3 text-sm">
+        <span className="font-semibold">Question {Math.min(asked.length + (phase === "feedback" ? 0 : 1), info.asked)} <span className="font-normal text-ink-soft">of up to {info.asked}</span></span>
+        <span className="flex items-center gap-2 tabular-nums">
+          <span className="chip bg-good-50 text-good"><Icon.Check className="h-3.5 w-3.5" />{right}</span>
+          <span className="chip bg-wrong-50 text-wrong"><Icon.X className="h-3.5 w-3.5" />{wrong}</span>
         </span>
       </div>
-      <div className="mt-2 flex gap-1" aria-hidden>
+      <div className="mt-2.5 flex gap-1" aria-hidden>
         {Array.from({ length: info.asked }, (_, k) => (
-          <span key={k} className={`h-1.5 flex-1 rounded-full ${k < asked.length ? (asked[k].correct ? "bg-good" : "bg-wrong") : "bg-paper-200"}`} />
+          <span key={k} className={`h-2 flex-1 rounded-full ${k < asked.length ? (asked[k].correct ? "bg-good" : "bg-wrong") : "bg-paper-200"}`} />
         ))}
       </div>
       {skipped.length > 0 && asked.length === 0 && (
@@ -272,29 +316,29 @@ export default function TestRunner({ mode }: { mode: Mode }) {
         </p>
       )}
 
-      <div className="card mt-6 p-5 sm:p-7">
+      <div key={`${current.n}-${phase}`} className="card rise mt-5 p-5 sm:p-7">
         <span className="qnum">Question {current.n}</span>
         {mode === "interview" && phase === "asking" ? (
-          <div className="mt-3">
-            <p className="font-display text-xl font-semibold leading-snug sm:text-2xl">{current.q}</p>
+          <div className="mt-3 flex items-start gap-3">
+            <p className="min-w-0 flex-1 font-display q-text text-2xl font-semibold leading-snug">{current.q}</p>
             {canSpeak() && (
-              <button type="button" className="btn-quiet mt-3" onClick={() => speak(current.q, speechRate * 0.9)}>
-                ↻ <T k="interview.repeat" amClass="hidden" />
+              <button type="button" className="icon-btn" onClick={() => speak(current.q, speechRate * 0.9)} aria-label="Repeat the question">
+                <Icon.Speaker className="h-5 w-5" />
               </button>
             )}
           </div>
         ) : (
           <>
-            <p className="mt-3 font-display text-xl font-semibold leading-snug sm:text-2xl">{current.q}</p>
+            <p className="mt-3 font-display q-text text-2xl font-semibold leading-snug">{current.q}</p>
             <div className="mt-2"><QuestionAmharic n={current.n} show="question" /></div>
           </>
         )}
-        {need > 1 && phase === "asking" && <p className="mt-2 text-sm font-semibold text-navy">Give {need} answers.</p>}
+        {need > 1 && phase === "asking" && <p className="chip mt-3 bg-navy-50 text-navy">Give {need} answers</p>}
 
         {phase === "asking" && (
           <div className="mt-6">
             {mode === "practice" && canChoose(current) && (
-              <div className="mb-4 inline-flex rounded-lg border border-line bg-paper p-1 text-sm" role="tablist">
+              <div className="mb-4 grid grid-cols-2 rounded-xl bg-paper-200 p-1 text-sm" role="tablist">
                 {(["choose", "say"] as const).map((h) => (
                   <button
                     key={h}
@@ -302,7 +346,7 @@ export default function TestRunner({ mode }: { mode: Mode }) {
                     role="tab"
                     aria-selected={how === h}
                     onClick={() => setHow(h)}
-                    className={`rounded-md px-3 py-1.5 ${how === h ? "bg-white font-semibold shadow-sm" : "text-ink-soft"}`}
+                    className={`min-h-[2.5rem] rounded-lg px-3 py-1.5 font-semibold transition ${how === h ? "bg-white text-navy shadow-sm" : "text-ink-soft"}`}
                   >
                     <T k={h === "choose" ? "test.choose" : "test.say"} amClass="hidden" />
                   </button>
@@ -312,26 +356,33 @@ export default function TestRunner({ mode }: { mode: Mode }) {
 
             {choosing && choices ? (
               <div>
-                <div className="grid gap-2">
-                  {choices.options.map((o) => {
+                <div className="grid gap-2.5">
+                  {choices.options.map((o, idx) => {
                     const on = picked.includes(o);
                     return (
                       <button
                         key={o}
                         type="button"
+                        aria-pressed={on}
                         onClick={() =>
                           setPicked((p) => (need === 1 ? [o] : on ? p.filter((x) => x !== o) : p.length < need ? [...p, o] : p))
                         }
-                        className={`rounded-lg border px-4 py-3 text-left transition ${on ? "border-navy bg-navy-50 ring-1 ring-navy" : "border-line bg-white hover:border-ink-faint"}`}
+                        className={`flex min-h-[3.5rem] items-center gap-3 rounded-xl border-2 px-3.5 py-3 text-left text-base transition active:scale-[0.99] ${on ? "border-navy bg-navy-50" : "border-line bg-white hover:border-ink-faint"}`}
                       >
-                        {o}
+                        <span className={`flex h-8 w-8 flex-none items-center justify-center rounded-full text-sm font-semibold ${on ? "bg-navy text-white" : "bg-paper text-ink-soft"}`}>
+                          {on ? <Icon.Check className="h-4 w-4" /> : String.fromCharCode(65 + idx)}
+                        </span>
+                        <span className="min-w-0 flex-1 leading-snug">{o}</span>
                       </button>
                     );
                   })}
                 </div>
-                <button type="button" className="btn-primary mt-4 w-full" disabled={picked.length !== need} onClick={() => submit(picked.join(", "))}>
-                  <T k="test.check" amClass="hidden" />
-                </button>
+                {/* Stays in view above the phone tab bar, so there's no hunting for it after picking. */}
+                <div className="sticky bottom-[calc(env(safe-area-inset-bottom,0px)+4.25rem)] -mx-5 -mb-5 mt-2 rounded-b-2xl bg-white/95 px-5 pb-5 pt-3 backdrop-blur sm:-mx-7 sm:-mb-7 sm:px-7 sm:pb-7 md:bottom-0">
+                  <button type="button" className="btn-primary w-full text-lg" disabled={picked.length !== need} onClick={() => submit(picked.join(", "))}>
+                    <T k="test.check" amClass="hidden" />
+                  </button>
+                </div>
               </div>
             ) : (
               <div className="space-y-3">
@@ -364,22 +415,28 @@ export default function TestRunner({ mode }: { mode: Mode }) {
 
         {phase === "feedback" && last && (
           <div className="mt-5">
-            <div className={`rounded-lg p-4 ${last.correct ? "bg-good-50" : "bg-wrong-50"}`}>
-              <T k={last.correct ? "test.right" : "test.wrong"} className={`block font-semibold ${last.correct ? "text-good" : "text-wrong"}`} amClass="text-sm" />
-              <p className="mt-1 text-sm text-ink-soft">You said: “{last.said}”</p>
+            <div className={`flex items-start gap-3 rounded-xl p-4 ${last.correct ? "bg-good-50" : "bg-wrong-50"}`}>
+              <span className={`flex h-9 w-9 flex-none items-center justify-center rounded-full text-white ${last.correct ? "bg-good" : "bg-wrong"}`}>
+                {last.correct ? <Icon.Check className="h-5 w-5" /> : <Icon.X className="h-5 w-5" />}
+              </span>
+              <div className="min-w-0">
+                <T k={last.correct ? "test.right" : "test.wrong"} className={`block text-lg font-semibold leading-tight ${last.correct ? "text-good" : "text-wrong"}`} amClass="text-sm font-normal" />
+                <p className="mt-1 text-sm text-ink-soft">You said: “{last.said}”</p>
+              </div>
             </div>
-            <div className="mt-4 rounded-lg bg-paper p-4">
+            <div className="well mt-4 p-4">
               <AnswerList q={current} />
               <div className="mt-3"><QuestionAmharic n={current.n} show="help" /></div>
             </div>
-            <button type="button" className="btn-primary mt-5 w-full" onClick={nextQuestion}>
+            <button type="button" className="btn-primary mt-5 w-full text-lg" onClick={nextQuestion}>
               {stopReason ? "See results" : <T k="test.next" amClass="hidden" />}
+              <Icon.Arrow className="h-5 w-5" />
             </button>
           </div>
         )}
       </div>
 
-      <button type="button" onClick={finish} className="mt-4 text-sm text-ink-soft underline">End this test</button>
+      <button type="button" onClick={finish} className="mx-auto mt-5 block text-sm text-ink-soft underline">End this test</button>
     </div>
   );
 }

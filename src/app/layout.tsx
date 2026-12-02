@@ -1,8 +1,9 @@
 import type { Metadata, Viewport } from "next";
-import "@fontsource-variable/source-serif-4";
+import "@fontsource-variable/plus-jakarta-sans";
 import "@fontsource-variable/public-sans";
 import "@fontsource/noto-sans-ethiopic/400.css";
 import "@fontsource/noto-sans-ethiopic/600.css";
+import "@fontsource/noto-sans-ethiopic/700.css";
 import "./globals.css";
 import { APP_NAME, SITE_URL, showDrafts } from "@/lib/config";
 import { approvedAmharic } from "@/lib/seo";
@@ -32,8 +33,15 @@ export const viewport: Viewport = { themeColor: "#1D3A6B", width: "device-width"
 
 export default function RootLayout({ children }: { children: React.ReactNode }) {
   return (
-    <html lang="en">
+    <html lang="en" suppressHydrationWarning>
       <body className="min-h-screen">
+        {/* Before anything is drawn: mark returning learners, so the home page shows their "today" screen
+            straight away instead of flashing the welcome page (see .landing-only in globals.css). */}
+        <script
+          dangerouslySetInnerHTML={{
+            __html: `try{if(JSON.parse(localStorage.getItem("zega.v1")||"{}").onboarded)document.documentElement.dataset.onboarded="1"}catch(e){}`,
+          }}
+        />
         <Shell drafts={showDrafts()}>{children}</Shell>
       </body>
     </html>

@@ -20,7 +20,7 @@ U.S. citizenship (2025 civics test) prep for Amharic speakers. Study, practice t
 - The test is in English: Amharic explains; the learner always practices the English answer.
 
 ## Stack (same as Recipe Box and Plainfax)
-- Next.js 14 (App Router, TypeScript) + Tailwind. Fonts are self-hosted @fontsource packages (Source Serif 4, Public Sans, Noto Sans Ethiopic).
+- Next.js 14 (App Router, TypeScript) + Tailwind. Fonts are self-hosted @fontsource packages (Plus Jakarta Sans for headings, Public Sans, Noto Sans Ethiopic).
 - Postgres + Prisma 5, only for the `Purchase` table. Use `prisma db push`, never `prisma migrate dev`.
 - Tailwind color for right answers is `good` (not `right`: `text-right` is the alignment utility).
 
@@ -31,6 +31,16 @@ U.S. citizenship (2025 civics test) prep for Amharic speakers. Study, practice t
 - `src/lib/store.ts`: localStorage store (settings, flashcard boxes, test history, unlock).
 - `src/components/TestRunner.tsx`: practice test and mock interview.
 - `src/app/review` + `src/app/api/review`: Amharic review screen; writes to /content only when NODE_ENV=development.
+
+## Design (redesigned Dec 2, 2026)
+- Navy on warm cream with bright marigold (colours and heading font changed Dec 2, 2026; logo and share picture match). Civics question text uses `q-text` (lighter than page titles). Shared looks are component classes in `src/app/globals.css`: `.btn-primary`, `.btn-accent`, `.btn-quiet`, `.field`, `.card`, `.well`, `.page`, `.page-title`, `.icon-btn`, `.chip`, `.bar`, `.rise`. Use these instead of new one-off styles.
+- Amharic is always navy (`text-navy`) so it stands apart from English; under a paragraph it also gets a gap and a marigold line on the left (`PARA` in `Amharic.tsx`). Tsega found same-colour Amharic "lost" in the English (Dec 2, 2026).
+- Amharic under headings is bold (`!font-bold` in `amClass`, Noto Sans Ethiopic 700); Amharic under questions and in explanations stays regular (Tsega, Dec 2, 2026).
+- Icons are inline SVGs in `src/components/Icons.tsx` (`<Icon.Cards />`), no icon package. `src/components/Ring.tsx` is the progress ring.
+- `src/components/Shell.tsx`: header, desktop nav, and the phone tab bar (Home, Study, Practice, Questions, Progress). Pinned buttons on phones sit above the tab bar (see the sticky block in `study/page.tsx`).
+- Home (`src/app/page.tsx`) shows `Welcome` to new visitors and `Today` to learners who finished setup. `Welcome` is always in the HTML (for Google) and hidden by `.landing-only` once `data-onboarded` is set by the inline script in `layout.tsx`.
+- Daily goal and streak: `activity` (answers per day) in the store, with `DAILY_GOAL`, `logAnswer`, `answeredToday`, `streakOf`, `knownCount` in `src/lib/store.ts`. Flashcards run in rounds of 10 (`ROUND` in `study/page.tsx`); missed cards come first.
+- Screenshots of the hidden browser pane can catch `.rise` mid-animation; run `document.getAnimations().forEach(a=>a.finish())` first.
 
 ## Working with Tsega
 - She is early in her technical journey: explain every terminal command before running it, one step at a time, in plain words.

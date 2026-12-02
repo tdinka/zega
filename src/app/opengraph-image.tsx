@@ -9,11 +9,11 @@ export const contentType = "image/png";
 export default function Image() {
   return new ImageResponse(
     (
-      <div style={{ width: "100%", height: "100%", display: "flex", flexDirection: "column", justifyContent: "space-between", background: "#F5F7FA", padding: 72, color: "#13213A" }}>
+      <div style={{ width: "100%", height: "100%", display: "flex", flexDirection: "column", justifyContent: "space-between", background: "#FAF6EE", padding: 72, color: "#13213A" }}>
         <div style={{ display: "flex", alignItems: "center", gap: 24 }}>
           <svg width="96" height="96" viewBox="0 0 64 64">
             <rect width="64" height="64" rx="14" fill="#1D3A6B" />
-            <path d="M32 13l5.3 10.8 11.9 1.7-8.6 8.4 2 11.8L32 40.1l-10.6 5.6 2-11.8-8.6-8.4 11.9-1.7z" fill="#D9961A" />
+            <path d="M32 13l5.3 10.8 11.9 1.7-8.6 8.4 2 11.8L32 40.1l-10.6 5.6 2-11.8-8.6-8.4 11.9-1.7z" fill="#F2A71B" />
           </svg>
           <div style={{ fontSize: 64, fontWeight: 700, color: "#1D3A6B" }}>Zega</div>
         </div>

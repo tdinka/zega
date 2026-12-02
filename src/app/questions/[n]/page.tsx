@@ -5,6 +5,7 @@
 import Link from "next/link";
 import { notFound } from "next/navigation";
 import AnswerList from "@/components/AnswerList";
+import { Icon } from "@/components/Icons";
 import { AMHARIC, OFFICIALS, QUESTIONS, sectionOf } from "@/lib/content";
 import { showDrafts } from "@/lib/config";
 import { pageMeta } from "@/lib/seo";
@@ -59,34 +60,36 @@ export default function QuestionPage({ params }: { params: { n: string } }) {
   const next = QUESTIONS.find((x) => x.n === q.n + 1);
 
   return (
-    <article className="mx-auto max-w-2xl px-4 py-8 sm:px-6">
-      <nav className="text-sm text-ink-soft">
-        <Link href="/questions" className="underline">All 128 questions</Link> <span aria-hidden>›</span> {section.title}
+    <article className="page">
+      <nav className="flex flex-wrap items-center gap-1 text-sm text-ink-soft">
+        <Link href="/questions" className="font-medium text-navy underline">All 128 questions</Link>
+        <Icon.Chevron className="h-4 w-4 flex-none" />
+        <span>{section.title}</span>
       </nav>
 
       <div className="card mt-5 p-5 sm:p-6">
         <div className="flex flex-wrap items-center justify-between gap-2">
           <p className="qnum">Question {q.n} of 128 · {section.group}</p>
           {q.star && (
-            <span className="rounded-full bg-marigold-50 px-2 py-0.5 text-xs font-semibold text-marigold-dark">★ Also on the 65/20 test</span>
+            <span className="chip bg-marigold-50 text-marigold-dark">★ Also on the 65/20 test</span>
           )}
         </div>
-        <h1 className="mt-3 font-display text-2xl font-semibold leading-snug sm:text-3xl">{q.q}</h1>
+        <h1 className="mt-3 font-display q-text text-2xl font-semibold leading-snug sm:text-3xl">{q.q}</h1>
         {am && (
-          <p lang="am" className="mt-2 font-ethi text-lg leading-relaxed text-ink-soft">
+          <p lang="am" className="mt-2 font-ethi text-lg leading-relaxed text-navy">
             {am.q}
             {!am.reviewed && <Draft />}
           </p>
         )}
 
-        <div className="mt-6 rounded-lg bg-paper p-4">
+        <div className="well mt-6 p-4">
           <AnswerList q={q} />
         </div>
 
         {am && (
           <div className="mt-6">
             <h2 className="eyebrow">Explained in Amharic</h2>
-            <p lang="am" className="mt-2 font-ethi leading-relaxed text-ink-soft">
+            <p lang="am" className="mt-2 border-l-[3px] border-marigold pl-3 font-ethi leading-relaxed text-navy">
               {am.help}
               {!am.reviewed && <Draft />}
             </p>
@@ -97,14 +100,17 @@ export default function QuestionPage({ params }: { params: { n: string } }) {
         </p>
       </div>
 
-      <div className="mt-6 flex flex-wrap gap-3">
-        <Link href="/study" className="btn-primary">Practice with flashcards</Link>
-        <Link href="/practice" className="btn-quiet">Take a free practice test</Link>
+      <div className="mt-5 flex flex-col gap-3 sm:flex-row">
+        <Link href="/study" className="btn-primary">
+          <Icon.Cards className="h-5 w-5" />
+          Practice with flashcards
+        </Link>
+        <Link href="/practice" className="btn-quiet text-base sm:text-sm">Take a free practice test</Link>
       </div>
 
-      <nav className="mt-10 grid gap-3 border-t border-line pt-6 text-sm sm:grid-cols-2">
+      <nav className="mt-8 grid gap-3 text-sm sm:grid-cols-2">
         {prev ? (
-          <Link href={`/questions/${prev.n}`} className="block hover:text-navy">
+          <Link href={`/questions/${prev.n}`} className="card block p-4 transition hover:border-navy/40">
             <span className="text-ink-faint">← Question {prev.n}</span>
             <span className="mt-0.5 block font-medium">{prev.q}</span>
           </Link>
@@ -112,7 +118,7 @@ export default function QuestionPage({ params }: { params: { n: string } }) {
           <span />
         )}
         {next && (
-          <Link href={`/questions/${next.n}`} className="block hover:text-navy sm:text-right">
+          <Link href={`/questions/${next.n}`} className="card block p-4 transition hover:border-navy/40 sm:text-right">
             <span className="text-ink-faint">Question {next.n} →</span>
             <span className="mt-0.5 block font-medium">{next.q}</span>
           </Link>

@@ -25,6 +25,10 @@ function Draft() {
   );
 }
 
+// Amharic is always navy, so it is easy to tell from the English around it. Under a paragraph
+// it also gets a gap and a marigold line down its left side.
+const PARA = "mt-2.5 border-l-[3px] border-marigold pl-3 text-[0.92em] leading-relaxed";
+
 /** English text with its Amharic line underneath (when available). */
 export function T({ k, className, amClass, approvedOnly, as: Tag = "span" }: { k: string; className?: string; amClass?: string; approvedOnly?: boolean; as?: "span" | "p" | "h1" | "h2" | "h3" }) {
   const drafts = useContext(DraftsContext);
@@ -36,7 +40,7 @@ export function T({ k, className, amClass, approvedOnly, as: Tag = "span" }: { k
     <Tag className={className}>
       {item.en}
       {showAm && (
-        <span lang="am" className={`mt-0.5 block font-ethi text-[0.85em] font-normal leading-snug text-ink-soft ${amClass ?? ""}`}>
+        <span lang="am" className={`block font-ethi font-normal text-navy ${Tag === "p" ? PARA : "mt-0.5 text-[0.85em] leading-snug"} ${amClass ?? ""}`}>
           {item.am}
           {!item.reviewed && <Draft />}
         </span>
@@ -67,7 +71,7 @@ export function QuestionAmharic({ n, show, ignoreLock }: { n: number; show: "que
     );
   }
   return (
-    <div lang="am" className="font-ethi text-ink-soft">
+    <div lang="am" className="font-ethi text-navy">
       {(show === "question" || show === "both") && (
         <p className="leading-relaxed">
           {item.q}
@@ -75,7 +79,7 @@ export function QuestionAmharic({ n, show, ignoreLock }: { n: number; show: "que
         </p>
       )}
       {(show === "help" || show === "both") && (
-        <p className="mt-1 text-[0.95em] leading-relaxed">
+        <p className="mt-1 border-l-[3px] border-marigold pl-3 text-[0.95em] leading-relaxed">
           {item.help}
           {!item.reviewed && show === "help" && <Draft />}
         </p>

@@ -30,6 +30,8 @@ export type Store = {
   unlock?: { code: string; checkedAt: string };
   freeTestsUsed: number;
   onboarded: boolean;
+  /** Questions answered per day (flashcards and tests), keyed "2026-12-02". Drives the daily goal and streak. */
+  activity?: Record<string, number>;
 };
 
 const KEY = "zega.v1";
@@ -91,4 +93,39 @@ export function useStore(): [Store, (fn: (s: Store) => Store) => void, boolean] 
 }
 
 export const isUnlocked = (s: Store) => Boolean(s.unlock?.code);
+
+/** Questions to answer each day to keep the streak going. Small on purpose: easy to do after work. */
+export const DAILY_GOAL = 10;
+
+/** The learner's own calendar day, as "2026-12-02". */
+export function dayKey(d = new Date()): string {
+  const p = (n: number) => String(n).padStart(2, "0");
+  return `${d.getFullYear()}-${p(d.getMonth() + 1)}-${p(d.getDate())}`;
+}
+
+/** Count one answered question for today (keeps the last 120 days). */
+export function logAnswer(s: Store): Store {
+  const key = dayKey();
+  const activity = { ...(s.activity ?? {}), [key]: (s.activity?.[key] ?? 0) + 1 };
+  const keep = Object.keys(activity).sort().slice(-120);
+  return { ...s, activity: Object.fromEntries(keep.map((k) => [k, activity[k]])) };
+}
+
+export const answeredToday = (s: Store) => s.activity?.[dayKey()] ?? 0;
+
+/** Days in a row with at least one answer, counting today or (if today is still empty) up to yesterday. */
+export function streakOf(s: Store): number {
+  const activity = s.activity ?? {};
+  const d = new Date();
+  if (!activity[dayKey(d)]) d.setDate(d.getDate() - 1);
+  let n = 0;
+  while (activity[dayKey(d)]) {
+    n++;
+    d.setDate(d.getDate() - 1);
+  }
+  return n;
+}
+
+/** How many of these questions the learner knows well (flashcard box 4 or 5). */
+export const knownCount = (s: Store, ns: number[]) => ns.filter((n) => (s.boxes[n] ?? 1) >= 4).length;
 export const FREE_TESTS = 1;
