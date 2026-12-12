@@ -1,5 +1,6 @@
 "use client";
 
+import { useEffect } from "react";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { DraftsContext, T } from "./Amharic";
@@ -43,6 +44,15 @@ export default function Shell({ drafts, children }: { drafts: boolean; children:
   const path = usePathname();
   const [store, , ready] = useStore();
   const unlocked = ready && isUnlocked(store);
+
+  // Outreach links look like learnzega.com/?ref=telegram. Remember the first label, so a later
+  // purchase can say where the buyer came from (sent to Stripe with the payment, nothing else).
+  useEffect(() => {
+    try {
+      const ref = new URLSearchParams(window.location.search).get("ref");
+      if (ref && !localStorage.getItem("zega.ref")) localStorage.setItem("zega.ref", ref.slice(0, 40));
+    } catch {}
+  }, []);
   const isActive = (href: string, also: string[] = []) =>
     [href, ...also].some((h) => (h === "/" ? path === "/" : path === h || path.startsWith(`${h}/`)));
 

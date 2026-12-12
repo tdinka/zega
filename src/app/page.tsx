@@ -3,6 +3,7 @@
 import Link from "next/link";
 import { QuestionAmharic, T } from "@/components/Amharic";
 import { Icon } from "@/components/Icons";
+import ShareButton from "@/components/ShareButton";
 import Ring from "@/components/Ring";
 import { poolFor, QUESTIONS } from "@/lib/content";
 import { PRICE_LABEL, REFUND_DAYS } from "@/lib/config";
@@ -159,6 +160,10 @@ function Today({ store }: { store: Store }) {
           <Icon.Chevron className="h-5 w-5 flex-none text-marigold-dark" />
         </Link>
       )}
+
+      <div className="mt-6">
+        <ShareButton />
+      </div>
     </div>
   );
 }

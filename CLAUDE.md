@@ -16,6 +16,8 @@ U.S. citizenship (2025 civics test) prep for Amharic speakers. Study, practice t
 - Unreviewed Amharic is never shown on the live site (`showDrafts()` is false in production). In dev it shows with a DRAFT label.
 - Tsega can also review online (no setup) at https://claude.ai/artifact/CWhK3XwH4xMkPTuqdkJjyw. Its database (collection "items", ids "q-<n>" and "ui-<key>") holds her edits and approvals; when she says "sync the review", copy q/help/am text and reviewed flags from there into content/amharic-questions.json and content/ui.json, then run npm run check:content.
 - Never mark Amharic as reviewed yourself. When unsure about Amharic, add the question to `docs/questions-for-tsega.md` instead of guessing.
+- Tsega writes "የአሜሪካ ዜግነት ፈተና" (no የ before ዜግነት) for "U.S. citizenship test"; use that in new drafts (Dec 2, 2026). Lines approved earlier with other wording stay as she approved them.
+- When only a few lines need review, show them to her in chat (English, Amharic, where it appears) and record her answer with `"approvedBy": "tsega"`. She found the `/review` page confusing for this (Dec 2, 2026).
 - Dates in Amharic use Gregorian month names (ጁላይ, ሴፕቴምበር), not Ethiopian months, because the dates are Gregorian.
 - The test is in English: Amharic explains; the learner always practices the English answer.
 
@@ -50,6 +52,14 @@ U.S. citizenship (2025 civics test) prep for Amharic speakers. Study, practice t
 - Next.js 14.2 trap: `useSearchParams` + `Suspense` + `force-dynamic` in a Server Component can stack-overflow; read `window.location.search` instead (as `/unlock/success` does).
 - `export const dynamic = "force-dynamic"` does nothing in Client Components.
 
+## Getting customers (started Dec 12, 2026)
+- State on Dec 12, 2026: no real sales (only Tsega's own Nov 7 test, refunded); nobody else had opened Stripe Checkout; Google showed the site 134 times in 3 weeks with 0 clicks (average position 29). The missing piece is visitors, so the work is direct outreach, not more site changes.
+- Outreach kit is in `docs/outreach/`: `README.md` (plan, tracked links, messages to copy), `places.md` (churches, organisations, YouTube channels; researched from public pages, Facebook/Telegram groups could not be searched without login), `flyer.html` (printable; Amharic copied from approved lines only).
+- Link labels: `?ref=<label>` on any link is remembered in the browser (`zega.ref`, first one wins, set in `Shell.tsx`) and sent to Stripe as `metadata.ref` on the Checkout Session and payment. `learnzega.com/go` forwards to `/?ref=flyer` (`next.config.js`). `ShareButton.tsx` shares `/?ref=share`.
+- To see sales: Stripe connector, account "Zega" (not "Fax Just Once"), live mode, read-only.
+- The GitHub repo tdinka/zega is **public** (found Dec 12, 2026; earlier notes said private). No secrets are in it or its history. Whether to make it private is Tsega's call.
+- Tsega sends outreach herself. Ask before sending anything in her name, naming the exact messages (on Dec 12, 2026 she approved sending six organisation emails from her personal Gmail; that approval covered only those six). The log is at the bottom of `docs/outreach/README.md`.
+
 ## Hosting (Railway, set up Oct 28, 2026)
 - Railway project "zega": service `zega` (auto-deploys from GitHub tdinka/zega on every push) + `Postgres`.
 - Site: https://learnzega.com (custom domain, DNS on Cloudflare, added Oct 28, 2026). Railway address https://zega-production.up.railway.app still works (port 8080).
@@ -60,7 +70,7 @@ U.S. citizenship (2025 civics test) prep for Amharic speakers. Study, practice t
 - A refund marks the code "refunded" so it can't unlock new devices; a browser that's already unlocked stays unlocked (no accounts, no re-check).
 
 ## Where we left off (handoff from Claude chat, Oct 28, 2026)
-Done: app built; all 191 Amharic lines approved; on GitHub (tdinka/zega, private); live on Railway; Stripe connected in test mode (a 4242 test purchase worked end to end); officials re-checked; Terms/Privacy rewritten in plain language.
+Done: app built; all 191 Amharic lines approved; on GitHub (tdinka/zega; public as of Dec 12, 2026, see "Getting customers"); live on Railway; Stripe connected in test mode (a 4242 test purchase worked end to end); officials re-checked; Terms/Privacy rewritten in plain language.
 
 Next, in order:
 1. Domain: decisions are made and in config.ts (Tsega Dinka, Los Angeles; California law; zega.support@gmail.com; name stays Zega). Domain learnzega.com bought on Cloudflare Oct 28, 2026 (registrar and DNS both at Cloudflare). Connected Oct 28: Railway custom domain + Cloudflare DNS (one-click), APP_URL=https://learnzega.com, Stripe test webhook updated. When going live, the live-mode webhook uses the same learnzega.com URL.
@@ -68,6 +78,6 @@ Next, in order:
 3. Stripe go-live: done Nov 7, 2026. Still check Settings → Business → Public details shows support email zega.support@gmail.com and website https://learnzega.com.
 4. Get 5–10 real Amharic speakers preparing for the interview to try it; then a launch plan (Facebook/Telegram groups, churches, community organizations).
 5. Early January 2027: re-check content/officials.json (new Congress, so the Speaker may change).
-6. Google search (planned Nov 20, 2026): step 1 done in code (sitemap.ts, robots.ts, per-page titles via `pageMeta` in src/lib/seo.ts, share image). Tsega still has to add the site to Google Search Console (docs/google-search-console.md). Step 2 done in code Nov 21: /questions was already server-rendered; the fix was that approved Amharic now renders before the store loads (Amharic.tsx uses default settings until `ready`; the unlock prompt waits for `ready`), and titles add Amharic only via `approvedAmharic()` in src/lib/seo.ts. Drafts `questions.intro` and `seo.title` in content/ui.json await Tsega. Step 3 done in code Nov 21: src/app/questions/[n]/page.tsx (128 static pages, approved Amharic for all 128 by Tsega's decision; the app itself still locks Amharic past Q15). Search Console set up Nov 21, 2026: Domain property learnzega.com, owned by Tsega's personal Gmail (verified through Cloudflare DNS; don't delete the google-site-verification TXT record). Sitemap submitted; indexing requested for / and /questions (both already "on Google"). Next: outreach for links; check Search Console Performance after ~4 weeks (late Dec 2026).
+6. Google search (planned Nov 20, 2026): step 1 done in code (sitemap.ts, robots.ts, per-page titles via `pageMeta` in src/lib/seo.ts, share image). Tsega still has to add the site to Google Search Console (docs/google-search-console.md). Step 2 done in code Nov 21: /questions was already server-rendered; the fix was that approved Amharic now renders before the store loads (Amharic.tsx uses default settings until `ready`; the unlock prompt waits for `ready`), and titles add Amharic only via `approvedAmharic()` in src/lib/seo.ts. `questions.intro`, `seo.title` and `nav.home` in content/ui.json were approved by Tsega Dec 2, 2026. Step 3 done in code Nov 21: src/app/questions/[n]/page.tsx (128 static pages, approved Amharic for all 128 by Tsega's decision; the app itself still locks Amharic past Q15). Search Console set up Nov 21, 2026: Domain property learnzega.com, owned by Tsega's personal Gmail (verified through Cloudflare DNS; don't delete the google-site-verification TXT record). Sitemap submitted; indexing requested for / and /questions (both already "on Google"). Next: outreach for links; check Search Console Performance after ~4 weeks (late Dec 2026).
 
 Note: node_modules isn't installed on this Mac yet. Run `npm install` before `npm run dev`. Local dev needs a .env (copy .env.example). DATABASE_URL can be the Railway Postgres public URL, or leave Stripe empty for simulated unlocks.

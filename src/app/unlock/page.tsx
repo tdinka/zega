@@ -28,7 +28,9 @@ export default function Unlock() {
     setBusy(true);
     setError(null);
     try {
-      const res = await fetch("/api/unlock/checkout", { method: "POST" });
+      let ref = "";
+      try { ref = localStorage.getItem("zega.ref") ?? ""; } catch {}
+      const res = await fetch("/api/unlock/checkout", { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify({ ref }) });
       const body = await res.json();
       if (!res.ok) throw new Error(body.error || "Checkout didn't start.");
       if (body.url.startsWith("/")) router.push(body.url);

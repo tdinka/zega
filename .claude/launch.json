@@ -1,6 +1,7 @@
 {
   "version": "0.0.1",
   "configurations": [
-    { "name": "zega", "runtimeExecutable": "npm", "runtimeArgs": ["run", "dev", "--", "-p", "3124"], "port": 3124 }
+    { "name": "zega", "runtimeExecutable": "npm", "runtimeArgs": ["run", "dev", "--", "-p", "3124"], "port": 3124 },
+    { "name": "outreach", "runtimeExecutable": "python3", "runtimeArgs": ["-m", "http.server", "3125", "--bind", "127.0.0.1", "--directory", "docs/outreach"], "port": 3125 }
   ]
 }

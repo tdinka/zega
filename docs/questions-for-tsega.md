@@ -17,13 +17,13 @@ Open items from the first build (Oct 28, 2026). Move each to "Answered" once you
 5. **Free tier.** Free users get Amharic for Q1–15 and one practice test. Is that the right teaser?
    - Partly decided Nov 21, 2026: the new public page for each question (learnzega.com/questions/1 to /128) shows the Amharic explanation for all 128, for Google. Inside the app (flashcards, All questions list, tests) Amharic past Q15 still needs the unlock. If sales drop, revisit.
 6. **Amharic audio.** Want to record Amharic explanations later, like the studio in your Amharic app?
-7. **Two new Amharic lines for Google (Nov 21, 2026).** Approve or fix them at `/review` → "Screen texts" (run `npm run dev` first). Until you approve them, the live site doesn't show them.
-   - `questions.intro`, under the title of the All questions page: "በ2025 የአሜሪካ የዜግነት ፈተና ላይ ያሉ ሁሉም የሲቪክስ ጥያቄዎችና ይፋዊ መልሶቻቸው፣ ከአማርኛ ማብራሪያ ጋር።"
-   - `seo.title`, added to the home page's title in Google results and browser tabs: "የአሜሪካ የዜግነት ፈተና ዝግጅት በአማርኛ" (U.S. citizenship test preparation in Amharic).
-   - `nav.home` (added Dec 2, 2026 with the redesign), under "Home" in the phone menu bar at the bottom: "መነሻ". Until you approve it, the live site shows "Home" in English only.
-   - The most useful thing to check: are these the words people would type into Google? For example, would they search "የዜግነት ፈተና" or "የሲቲዝንሺፕ ፈተና"? If people use another phrase, put that one in.
 
 ## Answered
+- **Three Amharic screen lines (asked Nov 21 and Dec 2, 2026; all approved by Tsega Dec 2, 2026, in chat).**
+  - `questions.intro`: "በ2025 የአሜሪካ ዜግነት ፈተና ላይ ያሉ ሁሉም የሲቪክስ ጥያቄዎችና ይፋዊ መልሶቻቸው፣ ከአማርኛ ማብራሪያ ጋር።"
+  - `seo.title`: "የአሜሪካ ዜግነት ፈተና ዝግጅት በአማርኛ"
+  - `nav.home`: "መነሻ"
+  - Her wording choice: "የአሜሪካ ዜግነት ፈተና", with no የ before ዜግነት.
 
 - **Operator, state, email, name (Oct 28, 2026):** Zega is run by Tsega Dinka as an individual in Los Angeles, California (same as Plainfax). Terms are governed by California law. Support email is zega.support@gmail.com. The name stays Zega (ዜጋ). Tsega will buy the domain on Cloudflare.
 

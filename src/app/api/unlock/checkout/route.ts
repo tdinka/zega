@@ -7,8 +7,12 @@ import { newCode, prisma, stripe } from "@/lib/server";
 export const runtime = "nodejs";
 export const dynamic = "force-dynamic";
 
-export async function POST() {
+export async function POST(req: Request) {
   const code = newCode();
+  // Where the buyer first came from (learnzega.com/?ref=telegram). Letters, digits, - and _ only.
+  const body = await req.json().catch(() => ({}));
+  const ref: string = typeof body?.ref === "string" ? body.ref.toLowerCase().replace(/[^a-z0-9_-]/g, "").slice(0, 40) : "";
+  const metadata: Record<string, string> = ref ? { code, ref } : { code };
   if (!stripeEnabled()) {
     // Simulated payment is for trying the app. Never hand out free codes on the live site by accident.
     if (process.env.NODE_ENV === "production" && process.env.ALLOW_SIMULATED_PAYMENTS !== "1") {
@@ -36,9 +40,9 @@ export async function POST() {
       // The code also appears on the Stripe receipt, so buyers can find it later.
       payment_intent_data: {
         description: `${APP_NAME} unlock code: ${code}. Enter it at ${appUrl().replace(/^https?:\/\//, "")}/unlock`,
-        metadata: { code },
+        metadata,
       },
-      metadata: { code },
+      metadata,
       success_url: `${appUrl()}/unlock/success?session_id={CHECKOUT_SESSION_ID}`,
       cancel_url: `${appUrl()}/unlock`,
     });

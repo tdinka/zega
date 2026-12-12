@@ -5,6 +5,7 @@ import Link from "next/link";
 import { QuestionAmharic, T } from "./Amharic";
 import AnswerList from "./AnswerList";
 import { Icon } from "./Icons";
+import ShareButton from "./ShareButton";
 import Ring from "./Ring";
 import { TEST_INFO, type Question } from "@/lib/content";
 import { buildTest, canChoose, choicesFor, grade, verdict, type Asked } from "@/lib/quiz";
@@ -287,6 +288,11 @@ export default function TestRunner({ mode }: { mode: Mode }) {
           <Link href="/study" className="btn-quiet text-base sm:text-sm">Back to flashcards</Link>
           <Link href="/progress" className="btn-quiet text-base sm:text-sm">See my progress</Link>
         </div>
+        {passed && (
+          <div className="mt-3">
+            <ShareButton />
+          </div>
+        )}
       </div>
     );
   }

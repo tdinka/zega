@@ -34,7 +34,7 @@ On your computer, draft Amharic shows with a yellow **DRAFT** label, and a banne
 
 **Or on your computer:**
 
-Every Amharic line was drafted by Claude and is marked `reviewed: false`. **Learners never see a line until you approve it.**
+Every Amharic line on the live site has been reviewed and approved by Tsega Dinka, a native Amharic speaker (all 128 questions and all screen texts, as of December 2026). New lines start as drafts marked `reviewed: false`, and **learners never see a line until it is approved.**
 
 1. Run `npm run dev` and open http://localhost:3000/review
 2. Fix anything that reads wrong, then click **Approve** (or **Save and approve**)

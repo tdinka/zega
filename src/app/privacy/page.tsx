@@ -17,7 +17,7 @@ export default function Privacy() {
       <p>When you answer out loud, your browser turns your speech into text. Depending on your browser, that may be done by Apple, Google or Microsoft under their own privacy policies. {APP_NAME} never receives your recording. It only uses the text, and only on your device.</p>
 
       <h2>Payments</h2>
-      <p>Stripe handles payment. We never see your card number. We keep your unlock code, the payment reference and the email address you gave Stripe, so we can confirm your code, send help and handle refunds. We keep these records for as long as the law requires for tax and accounting.</p>
+      <p>Stripe handles payment. We never see your card number. We keep your unlock code, the payment reference and the email address you gave Stripe, so we can confirm your code, send help and handle refunds. If you came to us through a link we shared (for example in a Telegram group), we also note which link it was, so we know where people hear about us. We keep these records for as long as the law requires for tax and accounting.</p>
 
       <h2>Our servers</h2>
       <p>Like most websites, our hosting provider records basic technical information (such as your IP address and the pages requested) to keep the site running and secure. To count visits, we use Cloudflare Web Analytics, which records which pages are viewed, the browser and the country, without cookies and without identifying you. We don't use advertising trackers or analytics cookies.</p>

@@ -383,18 +383,21 @@
   },
   "questions.intro": {
    "en": "Every question and official answer on the 2025 U.S. civics test, with Amharic explanations.",
-   "am": "በ2025 የአሜሪካ የዜግነት ፈተና ላይ ያሉ ሁሉም የሲቪክስ ጥያቄዎችና ይፋዊ መልሶቻቸው፣ ከአማርኛ ማብራሪያ ጋር።",
-   "reviewed": false
+   "am": "በ2025 የአሜሪካ ዜግነት ፈተና ላይ ያሉ ሁሉም የሲቪክስ ጥያቄዎችና ይፋዊ መልሶቻቸው፣ ከአማርኛ ማብራሪያ ጋር።",
+   "reviewed": true,
+   "approvedBy": "tsega"
   },
   "seo.title": {
    "en": "U.S. citizenship test prep in Amharic (shown in Google search results and browser tabs)",
-   "am": "የአሜሪካ የዜግነት ፈተና ዝግጅት በአማርኛ",
-   "reviewed": false
+   "am": "የአሜሪካ ዜግነት ፈተና ዝግጅት በአማርኛ",
+   "reviewed": true,
+   "approvedBy": "tsega"
   },
   "nav.home": {
    "en": "Home",
    "am": "መነሻ",
-   "reviewed": false
+   "reviewed": true,
+   "approvedBy": "tsega"
   }
  }
 }

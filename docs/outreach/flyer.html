@@ -1,0 +1,71 @@
+<!doctype html>
+<!-- Zega flyer, US Letter. Open in a browser, then File > Print (or Save as PDF).
+     Every Amharic line here is copied from lines Tsega already approved in content/ui.json.
+     learnzega.com/go forwards to learnzega.com/?ref=flyer (see next.config.js), so a purchase from this flyer shows as "flyer" in Stripe. -->
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Zega flyer</title>
+<style>
+  @page { size: letter; margin: 0.5in; }
+  * { box-sizing: border-box; }
+  body { margin: 0; font-family: "Public Sans", "Helvetica Neue", Arial, "Kefa", "Noto Sans Ethiopic", sans-serif; color: #13213A; background: #FAF6EE; -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+  .page { max-width: 7.5in; margin: 0 auto; padding: 0.35in; }
+  .brand { display: flex; align-items: center; gap: 12px; font-size: 30px; font-weight: 800; color: #1D3A6B; }
+  .logo { width: 48px; height: 48px; border-radius: 12px; background: #1D3A6B; display: flex; align-items: center; justify-content: center; }
+  .am { color: #1D3A6B; }
+  h1 { font-size: 44px; line-height: 1.08; margin: 28px 0 8px; letter-spacing: -0.02em; }
+  h1 + .am { font-size: 28px; font-weight: 700; line-height: 1.4; margin: 0 0 18px; }
+  .lead { font-size: 19px; line-height: 1.45; margin: 0; color: #46536A; }
+  .lead-am { font-size: 18px; line-height: 1.7; margin: 10px 0 0; border-left: 4px solid #F2A71B; padding-left: 12px; }
+  .grid { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; margin: 26px 0; }
+  .card { background: #fff; border: 1px solid #E4DCCD; border-radius: 16px; padding: 16px; }
+  .card b { display: block; font-size: 18px; }
+  .card .am { display: block; font-size: 16px; font-weight: 700; margin-top: 2px; line-height: 1.5; }
+  .go { background: #1D3A6B; color: #fff; border-radius: 20px; padding: 24px; text-align: center; }
+  .go .small { font-size: 17px; opacity: 0.9; }
+  .go .url { font-size: 46px; font-weight: 800; letter-spacing: -0.01em; margin: 6px 0; color: #F2A71B; }
+  .go .am { color: #fff; font-size: 20px; font-weight: 700; }
+  .price { display: flex; gap: 14px; margin-top: 14px; }
+  .price div { flex: 1; background: #FFF0CC; border-radius: 14px; padding: 14px; font-size: 16px; line-height: 1.4; }
+  .price b { font-size: 20px; }
+  .foot { margin-top: 18px; font-size: 12px; color: #7B869A; text-align: center; }
+  @media print { body { background: #FAF6EE; } }
+</style>
+</head>
+<body>
+<div class="page">
+  <div class="brand">
+    <span class="logo"><svg viewBox="0 0 64 64" width="34" height="34"><path d="M32 13l5.3 10.8 11.9 1.7-8.6 8.4 2 11.8L32 40.1l-10.6 5.6 2-11.8-8.6-8.4 11.9-1.7z" fill="#F2A71B"/></svg></span>
+    Zega <span class="am" style="font-weight:400">ዜጋ</span>
+  </div>
+
+  <h1>Pass your U.S. citizenship test, with help in Amharic</h1>
+  <p class="am" lang="am">የአሜሪካ ዜግነት ፈተናዎን ይለፉ፤ በአማርኛ ማብራሪያ</p>
+
+  <p class="lead">Practice all 128 official civics questions in English, the way the officer will ask them, with Amharic explanations so every answer makes sense.</p>
+  <p class="lead-am am" lang="am">ሁሉንም 128 ይፋዊ የሲቪክስ ጥያቄዎች የቃለ መጠይቅ ኦፊሰሩ በሚጠይቅበት መንገድ በእንግሊዝኛ ይለማመዱ። እያንዳንዱ መልስ እንዲገባዎ በአማርኛ ተብራርቷል።</p>
+
+  <div class="grid">
+    <div class="card"><b>Study every official question</b><span class="am" lang="am">ሁሉንም ይፋዊ ጥያቄዎች ያጥኑ</span></div>
+    <div class="card"><b>Practice like the real test</b><span class="am" lang="am">እንደ እውነተኛው ፈተና ይለማመዱ</span></div>
+    <div class="card"><b>Answer out loud</b><span class="am" lang="am">በድምፅ ይመልሱ</span></div>
+    <div class="card"><b>Understand it in Amharic</b><span class="am" lang="am">በአማርኛ ይረዱት</span></div>
+  </div>
+
+  <div class="go">
+    <div class="small">On your phone or computer, go to</div>
+    <div class="url">learnzega.com/go</div>
+    <div class="am" lang="am">በነጻ ማጥናት ይጀምሩ</div>
+    <div class="small">Start studying free. No account needed.</div>
+  </div>
+
+  <div class="price">
+    <div><b>Free</b><br>All 128 questions and answers, flashcards read out loud, Amharic for questions 1 to 15, one practice test.</div>
+    <div><b>$19.99, one time</b><br>Amharic for every question, unlimited practice tests, spoken mock interview. No subscription. 30-day refund.</div>
+  </div>
+
+  <p class="foot">For the 2025 civics test (Form N-400 filed on or after October 20, 2025) and the 65/20 test. Zega is not affiliated with USCIS or the U.S. government. Help: zega.support@gmail.com</p>
+</div>
+</body>
+</html>
