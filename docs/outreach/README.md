@@ -128,3 +128,4 @@ Subject: Free Amharic study tool for your citizenship class
 ## Log
 
 - **Dec 12, 2026:** six emails sent from Tsega's personal Gmail (she approved sending all six): African Coalition (LA), Little Ethiopia Cultural & Resource Center (LA), Ethiopian Community in Seattle, Ethiopian Community Association of Chicago, African Community Center (Denver), Ethiopian Community Center (Washington DC). Each offered free full access and a flyer. Replies will arrive in her personal inbox. No sales yet on this date.
+- **Dec 12, 2026:** one email sent from Tsega's personal Gmail to Zethiopia (zethiopianews@gmail.com), asking what a community announcement or small ad costs (she approved this one). Link label: `?ref=zethiopia`. No money committed.

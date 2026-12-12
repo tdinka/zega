@@ -104,7 +104,7 @@ export default function Shell({ drafts, children }: { drafts: boolean; children:
           <T k="common.disclaimer" as="p" />
           <p>
             Questions and answers come from the official USCIS 2025 civics test (Form M-1778).{" "}
-            <Link href="/terms" className="underline">Terms</Link> · <Link href="/privacy" className="underline">Privacy</Link> · Help:{" "}
+            <Link href="/amharic" className="underline">Questions in Amharic</Link> · <Link href="/terms" className="underline">Terms</Link> · <Link href="/privacy" className="underline">Privacy</Link> · Help:{" "}
             <span className="select-all">{SUPPORT_EMAIL}</span>
           </p>
         </div>

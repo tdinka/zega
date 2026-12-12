@@ -59,8 +59,31 @@ export default function QuestionPage({ params }: { params: { n: string } }) {
   const prev = QUESTIONS.find((x) => x.n === q.n - 1);
   const next = QUESTIONS.find((x) => x.n === q.n + 1);
 
+  // Other questions from the same section, so readers (and Google) can move around the topic.
+  const related = QUESTIONS.filter((x) => x.n >= section.from && x.n <= section.to && x.n !== q.n)
+    .sort((a, b) => Math.abs(a.n - q.n) - Math.abs(b.n - q.n))
+    .slice(0, 6)
+    .sort((a, b) => a.n - b.n);
+  // The question and its official answers in the form search engines read (schema.org).
+  const answers = q.kind === "current" && q.official ? OFFICIALS.officials[q.official].answers : q.a;
+  const jsonLd =
+    q.kind === "state"
+      ? null
+      : {
+          "@context": "https://schema.org",
+          "@type": "FAQPage",
+          mainEntity: [
+            {
+              "@type": "Question",
+              name: q.q,
+              acceptedAnswer: { "@type": "Answer", text: answers.join("; ") },
+            },
+          ],
+        };
+
   return (
     <article className="page">
+      {jsonLd && <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd).replace(/</g, "\\u003c") }} />}
       <nav className="flex flex-wrap items-center gap-1 text-sm text-ink-soft">
         <Link href="/questions" className="font-medium text-navy underline">All 128 questions</Link>
         <Icon.Chevron className="h-4 w-4 flex-none" />
@@ -107,6 +130,31 @@ export default function QuestionPage({ params }: { params: { n: string } }) {
         </Link>
         <Link href="/practice" className="btn-quiet text-base sm:text-sm">Take a free practice test</Link>
       </div>
+
+      {related.length > 0 && (
+        <section className="mt-8">
+          <h2 className="font-display text-lg font-semibold">More questions on {section.title}</h2>
+          <ul className="card mt-3 divide-y divide-line/70 text-sm">
+            {related.map((x) => {
+              const xam = amharicFor(x.n);
+              return (
+                <li key={x.n}>
+                  <Link href={`/questions/${x.n}`} className="flex items-start gap-3 p-3.5 transition hover:bg-paper-50">
+                    <span className="qnum w-8 flex-none">{x.n}.</span>
+                    <span className="min-w-0 flex-1">
+                      <span className="block font-medium leading-snug">{x.q}</span>
+                      {xam && <span lang="am" className="mt-0.5 block font-ethi leading-relaxed text-navy">{xam.q}</span>}
+                    </span>
+                  </Link>
+                </li>
+              );
+            })}
+          </ul>
+          <p className="mt-3 text-sm">
+            <Link href="/amharic" className="font-medium text-navy underline">All 128 questions in Amharic</Link>
+          </p>
+        </section>
+      )}
 
       <nav className="mt-8 grid gap-3 text-sm sm:grid-cols-2">
         {prev ? (

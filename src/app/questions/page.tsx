@@ -27,6 +27,9 @@ export default function Questions() {
       <p className="mt-2 text-sm text-ink-soft">
         From the official USCIS list ({SOURCE.form}). {SOURCE.appliesTo}.
       </p>
+      <p className="mt-2 text-sm">
+        <Link href="/amharic" className="font-medium text-navy underline">See all 128 questions in Amharic</Link>
+      </p>
 
       <div className="sticky top-[calc(env(safe-area-inset-top,0px)+57px)] z-10 -mx-4 mt-5 flex items-center gap-2 bg-paper/95 px-4 py-3 backdrop-blur sm:-mx-6 sm:px-6">
         <div className="relative min-w-0 flex-1">

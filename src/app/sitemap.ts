@@ -7,6 +7,7 @@ import { QUESTIONS } from "@/lib/content";
 const PAGES: { path: string; priority: number; changeFrequency: "weekly" | "monthly" | "yearly" }[] = [
   { path: "/", priority: 1, changeFrequency: "weekly" },
   { path: "/questions", priority: 0.9, changeFrequency: "monthly" },
+  { path: "/amharic", priority: 0.9, changeFrequency: "monthly" },
   { path: "/practice", priority: 0.8, changeFrequency: "monthly" },
   { path: "/interview", priority: 0.8, changeFrequency: "monthly" },
   { path: "/study", priority: 0.7, changeFrequency: "monthly" },
