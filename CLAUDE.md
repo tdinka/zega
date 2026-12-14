@@ -12,12 +12,12 @@ U.S. citizenship (2025 civics test) prep for Amharic speakers. Study, practice t
 - Name "Zega" (ዜጋ), confirmed Oct 28, 2026, set in `src/lib/config.ts`.
 
 ## Amharic rules (important)
-- **Tsega is the Amharic reviewer.** Every Amharic item has `"reviewed": false` until she approves it at `/review` (dev only).
+- **Tsega is the Amharic reviewer.** Every Amharic item has `"reviewed": false` until he approves it at `/review` (dev only).
 - Unreviewed Amharic is never shown on the live site (`showDrafts()` is false in production). In dev it shows with a DRAFT label.
-- Tsega can also review online (no setup) at https://claude.ai/artifact/CWhK3XwH4xMkPTuqdkJjyw. Its database (collection "items", ids "q-<n>" and "ui-<key>") holds her edits and approvals; when she says "sync the review", copy q/help/am text and reviewed flags from there into content/amharic-questions.json and content/ui.json, then run npm run check:content.
+- Tsega can also review online (no setup) at https://claude.ai/artifact/CWhK3XwH4xMkPTuqdkJjyw. Its database (collection "items", ids "q-<n>" and "ui-<key>") holds his edits and approvals; when he says "sync the review", copy q/help/am text and reviewed flags from there into content/amharic-questions.json and content/ui.json, then run npm run check:content.
 - Never mark Amharic as reviewed yourself. When unsure about Amharic, add the question to `docs/questions-for-tsega.md` instead of guessing.
-- Tsega writes "የአሜሪካ ዜግነት ፈተና" (no የ before ዜግነት) for "U.S. citizenship test"; use that in new drafts (Dec 2, 2026). Lines approved earlier with other wording stay as she approved them.
-- When only a few lines need review, show them to her in chat (English, Amharic, where it appears) and record her answer with `"approvedBy": "tsega"`. She found the `/review` page confusing for this (Dec 2, 2026).
+- Tsega writes "የአሜሪካ ዜግነት ፈተና" (no የ before ዜግነት) for "U.S. citizenship test"; use that in new drafts (Dec 2, 2026). Lines approved earlier with other wording stay as he approved them.
+- When only a few lines need review, show them to him in chat (English, Amharic, where it appears) and record his answer with `"approvedBy": "tsega"`. He found the `/review` page confusing for this (Dec 2, 2026).
 - Dates in Amharic use Gregorian month names (ጁላይ, ሴፕቴምበር), not Ethiopian months, because the dates are Gregorian.
 - The test is in English: Amharic explains; the learner always practices the English answer.
 
@@ -44,10 +44,13 @@ U.S. citizenship (2025 civics test) prep for Amharic speakers. Study, practice t
 - Daily goal and streak: `activity` (answers per day) in the store, with `DAILY_GOAL`, `logAnswer`, `answeredToday`, `streakOf`, `knownCount` in `src/lib/store.ts`. Flashcards run in rounds of 10 (`ROUND` in `study/page.tsx`); missed cards come first.
 - Screenshots of the hidden browser pane can catch `.rise` mid-animation; run `document.getAnimations().forEach(a=>a.finish())` first.
 
+## Tests
+- `npm test` runs the suite (see `docs/testing.md`). Run it before saying a change is done, and add a test for any change to payments, unlocking, grading or stop rules. Never let a change make tests pass by weakening them.
+
 ## Working with Tsega
-- She is early in her technical journey: explain every terminal command before running it, one step at a time, in plain words.
-- Git: she commits and pushes through GitHub Desktop. Don't run `git commit`/`git push` unless she asks; tell her what to look for in the diff.
-- Mention open items in `docs/questions-for-tsega.md` at the start of a session, and move items to "Answered" when she decides.
+- He's an experienced builder: explain in plain words only commands that are new to him or risky (deleting data, production, DNS, money); skip routine ones.
+- Git: he commits and pushes through GitHub Desktop. Don't run `git commit`/`git push` unless he asks; tell him what to look for in the diff.
+- Mention open items in `docs/questions-for-tsega.md` at the start of a session, and move items to "Answered" when he decides.
 - Back up `.env` before any file reorganizing.
 - Next.js 14.2 trap: `useSearchParams` + `Suspense` + `force-dynamic` in a Server Component can stack-overflow; read `window.location.search` instead (as `/unlock/success` does).
 - `export const dynamic = "force-dynamic"` does nothing in Client Components.
@@ -59,7 +62,7 @@ U.S. citizenship (2025 civics test) prep for Amharic speakers. Study, practice t
 - `/amharic` (Dec 12, 2026): all 128 questions in Amharic on one public page, for people searching Google in Amharic (Search Console showed Amharic searches like "የአሜሪካ ዋና ከተማ" reaching question pages). It uses approved Amharic only; no new Amharic is written there. Linked from the footer and `/questions`. Each question page also has "More questions on <section>" links and FAQ data for search engines (not on the state-answer questions).
 - To see sales: Stripe connector, account "Zega" (not "Fax Just Once"), live mode, read-only.
 - The GitHub repo tdinka/zega is **public** (found Dec 12, 2026; earlier notes said private). No secrets are in it or its history. Whether to make it private is Tsega's call.
-- Tsega sends outreach herself. Ask before sending anything in her name, naming the exact messages (on Dec 12, 2026 she approved sending six organisation emails from her personal Gmail; that approval covered only those six). The log is at the bottom of `docs/outreach/README.md`.
+- Tsega sends outreach himself. Ask before sending anything in his name, naming the exact messages (on Dec 12, 2026 he approved sending six organisation emails from his personal Gmail; that approval covered only those six). The log is at the bottom of `docs/outreach/README.md`.
 
 ## Hosting (Railway, set up Oct 28, 2026)
 - Railway project "zega": service `zega` (auto-deploys from GitHub tdinka/zega on every push) + `Postgres`.
