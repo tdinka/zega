@@ -19,7 +19,7 @@ Do these top to bottom. Each step is small. Stop and tell Claude what happened a
 4. **Groups (this week).** Post the group message in the Telegram and Facebook groups listed in `places.md`. Ask the admin first where the list says so.
 5. **Teachers and organisations (this week).** Email the organisations in `places.md` that run citizenship classes, with the flyer attached. One teacher who likes Zega reaches a whole class.
 6. **In person in Los Angeles (next two weekends).** Print 20 flyers (`flyer.html`) and bring them to the churches and Little Ethiopia places in `places.md`. Ask to leave them on the notice board or the counter.
-7. **YouTube creators.** Send the creator message to the Amharic citizenship-test channels in `places.md`.
+7. **YouTube creators.** Send the notes in `youtube.md` (one written for each channel) to the Amharic citizenship-test channels.
 
 ## Links to use (so you know what worked)
 
@@ -82,6 +82,18 @@ Amharic (draft, please fix; lines with ✓ are already approved on the site):
 
 (For Facebook, change the end of the link to `?ref=facebook`.)
 
+**Ready to paste for the Atlanta groups (Dec 13, 2026).** Every Amharic line here is copied from lines Tsega already approved on the site, so nothing needs fixing. The link label `atlanta` shows which sales came from these groups.
+
+> የአሜሪካ ዜግነት ፈተና ዝግጅት በአማርኛ
+>
+> ሁሉንም 128 ይፋዊ የሲቪክስ ጥያቄዎች የቃለ መጠይቅ ኦፊሰሩ በሚጠይቅበት መንገድ በእንግሊዝኛ ይለማመዱ። እያንዳንዱ መልስ እንዲገባዎ በአማርኛ ተብራርቷል።
+>
+> የልምምድ ፈተናዎቹ የእውነተኛውን ፈተና ደንቦች ይከተላሉ፦ እስከ 20 ጥያቄዎች፤ 12ቱን በትክክል ሲመልሱ ያልፋሉ።
+>
+> Free to start, no account. Includes the 65/20 version for elders.
+>
+> https://learnzega.com/?ref=atlanta
+
 ### 3. Email to an organisation or citizenship class teacher
 
 Subject: Free Amharic study tool for your citizenship class
@@ -129,3 +141,10 @@ Subject: Free Amharic study tool for your citizenship class
 
 - **Dec 12, 2026:** six emails sent from Tsega's personal Gmail (she approved sending all six): African Coalition (LA), Little Ethiopia Cultural & Resource Center (LA), Ethiopian Community in Seattle, Ethiopian Community Association of Chicago, African Community Center (Denver), Ethiopian Community Center (Washington DC). Each offered free full access and a flyer. Replies will arrive in her personal inbox. No sales yet on this date.
 - **Dec 12, 2026:** one email sent from Tsega's personal Gmail to Zethiopia (zethiopianews@gmail.com), asking what a community announcement or small ad costs (she approved this one). Link label: `?ref=zethiopia`. No money committed.
+- **Dec 13, 2026:** YouTube note sent from Tsega's personal Gmail to SAMI TUBE (she asked for the notes to be sent and completed the "I'm not a robot" check herself). Link label: `?ref=samitube`.
+- **Dec 13, 2026:** YouTube note sent from Tsega's personal Gmail to teacherT (same request; she completed the check herself). Link label: `?ref=teachert`. Ethio Vertex has no email on YouTube (comment only, not posted). Aden Abiye not contacted.
+- **Dec 13, 2026:** public comment posted from Tsega's YouTube account (@tdinka) under Ethio Vertex's N-400 interview video, https://www.youtube.com/watch?v=HLEZ8cHM6bA (she approved posting it). The link in a comment carries no label, so sales from it show in Stripe with no `ref`.
+- **Dec 13, 2026:** teacherT (Teacher Tariku) replied within minutes: he will add Tsega to Atlanta Ethiopian community groups to post there, wants no compensation, and gave a Telegram link. He also joins each city's Ethiopian community group and posts there. A thank-you reply is in Gmail drafts, not sent.
+- **Dec 13, 2026:** Teacher Tariku wrote again (pictures only): a screenshot showing he pasted Tsega's whole email into a group chat called "እኛ ለ እኛ", and his list of Atlanta groups (ETHIO COMM EDIR IN ATL, Atlanta MH AGMK Cathedral, Atlanta Abo Church and others). No sales yet.
+- **Problem found Dec 13, 2026:** every email sent through the Gmail connector (all nine) had its link turned into a long `google.com/url?q=...` address. It still reaches learnzega.com with the right label, but people first see a Google "Redirect Notice" page. Emails Tsega types and sends herself in Gmail do not have this. The thank-you draft to Teacher Tariku was rewritten to thank him for sharing and give the short address.
+- **Dec 13, 2026:** thank-you reply sent to Teacher Tariku from Tsega's personal Gmail (she said to send it). It thanks him for sharing in the group, gives the short address learnzega.com, and says she will message him on Telegram. Her Telegram message to him is still to do.

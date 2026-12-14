@@ -63,6 +63,7 @@ U.S. citizenship (2025 civics test) prep for Amharic speakers. Study, practice t
 - To see sales: Stripe connector, account "Zega" (not "Fax Just Once"), live mode, read-only.
 - The GitHub repo tdinka/zega is **public** (found Dec 12, 2026; earlier notes said private). No secrets are in it or its history. Whether to make it private is Tsega's call.
 - Tsega sends outreach himself. Ask before sending anything in his name, naming the exact messages (on Dec 12, 2026 he approved sending six organisation emails from his personal Gmail; that approval covered only those six). The log is at the bottom of `docs/outreach/README.md`.
+- The Gmail connector rewrites every link in an email or draft it writes into `https://www.google.com/url?q=...`, which shows a Google "Redirect Notice" page before the site (found Dec 13, 2026; all nine outreach emails have it). For any email with a link, write the draft and have Tsega retype the link and send it himself in Gmail.
 
 ## Hosting (Railway, set up Oct 28, 2026)
 - Railway project "zega": service `zega` (auto-deploys from GitHub tdinka/zega on every push) + `Postgres`.
