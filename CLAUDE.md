@@ -44,6 +44,9 @@ U.S. citizenship (2025 civics test) prep for Amharic speakers. Study, practice t
 - Daily goal and streak: `activity` (answers per day) in the store, with `DAILY_GOAL`, `logAnswer`, `answeredToday`, `streakOf`, `knownCount` in `src/lib/store.ts`. Flashcards run in rounds of 10 (`ROUND` in `study/page.tsx`); missed cards come first.
 - Screenshots of the hidden browser pane can catch `.rise` mid-animation; run `document.getAnimations().forEach(a=>a.finish())` first.
 
+## Tests
+- `npm test` runs the suite (see `docs/testing.md`). Run it before saying a change is done, and add a test for any change to payments, unlocking, grading or stop rules. Never let a change make tests pass by weakening them.
+
 ## Working with Tsega
 - She is early in her technical journey: explain every terminal command before running it, one step at a time, in plain words.
 - Git: she commits and pushes through GitHub Desktop. Don't run `git commit`/`git push` unless she asks; tell her what to look for in the diff.
